@@ -723,6 +723,20 @@ figcaption{font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:upp
 .mk-light .oicw{background:rgba(255,255,255,.18);width:48px;height:48px}.mk-light .oic{stroke:#fff;width:28px;height:28px}
 @media (max-width:900px){.mk-phases,.mk-light{grid-template-columns:1fr 1fr}.mk-ph:after{display:none}.mk-week{grid-template-columns:repeat(4,1fr)}}
 @media (max-width:560px){.mk-phases,.mk-light{grid-template-columns:1fr}.mk-week{grid-template-columns:1fr 1fr}}
+
+.burger{display:none;width:46px;height:46px;border:0;border-radius:999px;background:var(--grafito);cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px;flex:none}
+.burger span{display:block;width:20px;height:2.5px;border-radius:2px;background:#F9CE35;transition:transform .25s ease,opacity .2s ease}
+.nav-in.open .burger span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+.nav-in.open .burger span:nth-child(2){opacity:0}
+.nav-in.open .burger span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+.burger:focus-visible{outline:3px solid var(--grafito);outline-offset:3px}
+@media (max-width:980px){
+  .nav-in{position:relative}
+  .burger{display:flex}
+  .nav-in.open .links{display:flex;flex-direction:column;gap:2px;position:absolute;top:calc(100% + 10px);left:0;right:0;padding:10px;border-radius:24px;background:#FFF6D6;border:1px solid rgba(48,46,41,.12);box-shadow:0 24px 50px -20px rgba(48,46,41,.45);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+  .nav-in.open .links a{font-size:18px;font-weight:700;color:var(--grafito);padding:14px 18px;border-radius:16px}
+  .nav-in.open .links a:active{background:#F9CE35}
+}
 </style>
 </head>
 <body>
@@ -730,7 +744,7 @@ figcaption{font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:upp
 <div class="nav">
   <nav class="nav-in" aria-label="Secciones">
     <span class="logo"><img src="logo.svg" width="553" height="234" alt="Habla Chicharroni"></span>
-    <div class="links">
+    <div class="links" id="navLinks">
       <a href="#concepto">Concepto</a>
       <a href="#ventaja">Ventaja</a>
       <a href="#cifras">Números</a>
@@ -740,6 +754,7 @@ figcaption{font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:upp
       <a href="#plan">Crecimiento</a>
     </div>
     <a class="cta" href="#cifras">Ver números</a>
+    <button class="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
   </nav>
 </div>
 
@@ -1740,6 +1755,17 @@ figcaption{font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:upp
   box.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.pb)e.target.blur()});
   document.getElementById('pbReset').addEventListener('click',function(){st=fresh();save();render()});
   render();
+})();
+</script>
+
+<script>
+(function(){
+  var nav=document.querySelector('.nav-in'),b=nav&&nav.querySelector('.burger');if(!b)return;
+  function set(o){nav.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Cerrar menú':'Abrir menú')}
+  b.addEventListener('click',function(e){e.stopPropagation();set(!nav.classList.contains('open'))});
+  nav.querySelectorAll('.links a').forEach(function(a){a.addEventListener('click',function(){set(false)})});
+  document.addEventListener('click',function(e){if(!nav.contains(e.target))set(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('open')){set(false);b.focus()}});
 })();
 </script>
 </body>
