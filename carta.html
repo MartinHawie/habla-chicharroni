@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="isotipo.png">
+<title>Carta digital Habla Chicharroni</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --papel:#F9CE35;
+  --tinta:#302E29;
+  --gris:#6E5F2E;
+  --linea:rgba(48,46,41,.22);
+  --mostaza:#F9CE35;
+  --kraft:#C9A47A;
+  --sans:"Instrument Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  /* Retícula suiza-alemana: una columna de 440px, márgenes de 24px, filas separadas por líneas finas; un solo acento mostaza */
+  color-scheme: light;
+}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:#F9CE35;color:var(--tinta);font-family:var(--sans);font-size:16px;line-height:1.45;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible{outline:2px solid var(--tinta);outline-offset:2px}
+.app{max-width:440px;min-height:100%;margin:0 auto;background:var(--papel);display:flex;flex-direction:column;position:relative}
+@media (min-width:600px){.app{min-height:auto;margin:32px auto}}
+
+header{padding:28px 24px 0}
+.top{display:flex;justify-content:space-between;align-items:flex-start;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gris)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#3A9A55;margin-right:6px;vertical-align:1px}
+h1{font-size:44px;line-height:.95;font-weight:700;letter-spacing:-.035em;margin:36px 0 10px}
+h1 span{display:block}
+.sub{color:var(--gris);font-size:15px;max-width:30ch}
+.bar{height:10px;background:var(--tinta);margin:28px 0 0}
+
+.sec{padding:0 24px}
+.sec-h{display:grid;grid-template-columns:40px 1fr auto;align-items:baseline;padding:22px 0 10px;border-bottom:2px solid var(--tinta);font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:600}
+.sec-h b{font-weight:600}
+.sec-h small{font-size:12px;color:var(--gris);letter-spacing:.06em}
+
+.item{display:grid;grid-template-columns:40px 1fr auto;gap:0 0;padding:18px 0;border-bottom:1px solid var(--linea);align-items:start}
+.idx{font-size:12px;color:var(--gris);padding-top:4px;font-variant-numeric:tabular-nums}
+.name{font-size:19px;font-weight:600;letter-spacing:-.01em}
+.desc{font-size:14px;color:var(--gris);margin-top:2px;max-width:26ch}
+.tagv{display:inline-block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--tinta);padding:1px 6px;margin-left:6px;vertical-align:3px}
+.right{display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.price{font-size:19px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.qty{display:flex;align-items:center;border:1px solid var(--tinta);height:36px}
+.qty button{width:36px;height:34px;font-size:18px;line-height:1}
+.qty button:hover{background:var(--tinta);color:var(--papel)}
+.qty output{min-width:26px;text-align:center;font-weight:600;font-variant-numeric:tabular-nums}
+.add{height:36px;padding:0 14px;border:1px solid var(--tinta);font-size:14px;font-weight:600}
+.add:hover{background:var(--tinta);color:var(--papel)}
+.item.feat .name:before{content:"";display:inline-block;width:10px;height:10px;background:var(--tinta);margin-right:8px;vertical-align:1px}
+
+.cone{width:34px;height:44px;margin-top:2px}
+
+.note{padding:22px 24px 140px;font-size:13px;color:var(--gris);display:grid;grid-template-columns:40px 1fr}
+
+/* Barra de pedido */
+.cart{position:sticky;bottom:0;background:var(--tinta);color:var(--papel);padding:16px 24px;display:flex;align-items:center;gap:16px;transform:translateY(0);transition:transform .25s}
+.cart.empty{transform:translateY(110%)}
+.cart .info{flex:1;font-size:13px;color:#BDB6A6}
+.cart .info b{display:block;font-size:20px;color:var(--papel);font-variant-numeric:tabular-nums}
+.cta{background:var(--mostaza);color:var(--tinta);font-weight:700;height:52px;padding:0 22px;font-size:16px}
+.cta:hover{filter:brightness(.95)}
+
+/* Hoja de pedido */
+.sheet{position:absolute;inset:0;background:var(--papel);display:none;flex-direction:column;z-index:5}
+.sheet.open{display:flex}
+.sheet-h{display:flex;justify-content:space-between;align-items:center;padding:24px;border-bottom:2px solid var(--tinta)}
+.sheet-h h2{font-size:28px;letter-spacing:-.03em}
+.close{font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.lines{padding:0 24px}
+.line{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--linea);font-variant-numeric:tabular-nums}
+.line span:first-child b{font-weight:600}
+.tot{display:flex;justify-content:space-between;padding:18px 24px 6px;font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+.small{padding:0 24px;font-size:13px;color:var(--gris)}
+.pay{padding:24px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pay button{border:1px solid var(--tinta);height:52px;font-weight:600;font-size:14px}
+.pay button.on{background:var(--tinta);color:var(--papel)}
+.sheet .cta{margin:auto 24px 24px;width:calc(100% - 48px)}
+
+.done{padding:40px 24px;display:flex;flex-direction:column;gap:14px;flex:1}
+.done .num{font-size:96px;font-weight:700;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}
+.done .k{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--gris)}
+.steps3{display:grid;grid-template-columns:repeat(3,1fr);margin-top:20px;border-top:2px solid var(--tinta)}
+.steps3 div{padding:12px 0;font-size:13px;color:var(--gris);border-right:1px solid var(--linea);padding-left:10px}
+.steps3 div:first-child{padding-left:0}
+.steps3 div:last-child{border-right:0}
+.steps3 div.on{color:var(--tinta);font-weight:600}
+.steps3 div.on:before{content:"";display:block;height:4px;background:var(--tinta);margin:-14px 0 10px -10px}
+.steps3 div:first-child.on:before{margin-left:0}
+@media (prefers-reduced-motion: reduce){.cart{transition:none}}
+.logo-h{margin:30px 0 14px}
+.logo-h img{width:250px;height:auto;display:block}
+</style>
+</head>
+<body>
+<main class="app" id="app">
+  <header>
+    <div class="top"><span><span class="dot"></span>Abierto · 12:00–22:00</span></div>
+    <h1 class="logo-h"><img src="logo.svg" width="553" height="234" alt="Habla Chicharroni"></h1>
+    <p class="sub">Elige tu cono. Lo freímos al momento y sale en unos 5 minutos.</p>
+    <div class="bar" aria-hidden="true"></div>
+  </header>
+
+  <section class="sec" aria-labelledby="h-conos">
+    <div class="sec-h"><span>A</span><b id="h-conos">Conos</b><small>Papas fritas + chicharrón + salsas</small></div>
+    <div id="list-conos"></div>
+  </section>
+
+  <section class="sec" aria-labelledby="h-combos">
+    <div class="sec-h"><span>B</span><b id="h-combos">Combos</b><small>Cono + gaseosa</small></div>
+    <div id="list-combos"></div>
+  </section>
+
+  <section class="sec" aria-labelledby="h-beb">
+    <div class="sec-h"><span>C</span><b id="h-beb">Bebidas</b><small>Botella personal</small></div>
+    <div id="list-beb"></div>
+  </section>
+
+  <p class="note"><span>—</span><span>Salsas incluidas en cada cono. Pago con Yape, Plin o tarjeta. Precios en soles con IGV.</span></p>
+
+  <div class="cart empty" id="cart">
+    <div class="info"><span id="cCount">0 productos</span><b id="cTotal">S/ 0,00</b></div>
+    <button class="cta" id="toSheet" type="button">Ver pedido</button>
+  </div>
+
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-h"><h2 id="sheetTitle">Tu pedido</h2><button class="close" id="closeSheet" type="button">Seguir eligiendo</button></div>
+    <div class="lines" id="lines"></div>
+    <div class="tot"><span>Total</span><span id="sTotal">S/ 0,00</span></div>
+    <p class="small">Para llevar · listo en ≈ 5 min</p>
+    <div class="pay" role="radiogroup" aria-label="Forma de pago">
+      <button type="button" role="radio" aria-checked="true" class="on" data-p="Yape">Yape</button>
+      <button type="button" role="radio" aria-checked="false" data-p="Plin">Plin</button>
+      <button type="button" role="radio" aria-checked="false" data-p="Tarjeta">Tarjeta</button>
+    </div>
+    <button class="cta" id="payBtn" type="button">Pagar S/ 0,00</button>
+  </div>
+
+  <div class="sheet" id="doneSheet" role="dialog" aria-modal="true" aria-labelledby="doneTitle">
+    <div class="sheet-h"><h2 id="doneTitle">Pedido recibido</h2><button class="close" id="newOrder" type="button">Nuevo pedido</button></div>
+    <div class="done">
+      <span class="k">Tu número</span>
+      <span class="num" id="orderNo">027</span>
+      <p>Te avisamos en pantalla cuando esté listo. Demostración: no se realizó ningún pago.</p>
+      <div class="steps3"><div class="on">Recibido</div><div id="st2">En la freidora</div><div id="st3">Listo</div></div>
+    </div>
+  </div>
+</main>
+
+<script>
+(function(){
+  var cone='<svg class="cone" viewBox="0 0 34 44" aria-hidden="true"><path d="M4 14h26L17 43z" fill="#C9A47A"/><path d="M8 14V3M13 14V5M21 14V4M26 14V6" stroke="#F9CE35" stroke-width="3" stroke-linecap="square"/><rect x="4" y="12" width="26" height="3" fill="#302E29"/></svg>';
+  var menu={
+    conos:[
+      {id:'p',n:'Pollo',d:'Tiras de pollo doradas',p:15.90,f:true},
+      {id:'f',n:'Pescado',d:'Chicharrón de pescado',p:17.90},
+      {id:'v',n:'Vegetariano',d:'Chicharrón vegetariano',p:14.90,v:true}
+    ],
+    combos:[
+      {id:'cp',n:'Combo Pollo',d:'Cono de pollo + gaseosa',p:18.90,f:true}
+    ],
+    beb:[
+      {id:'g',n:'Gaseosa',d:'500 ml',p:4.00}
+    ]
+  };
+  var q={}, all={};
+  var money=function(v){return 'S/ '+v.toFixed(2).replace('.',',')};
+  function row(it,i){
+    all[it.id]=it;
+    return '<div class="item'+(it.f?' feat':'')+'" id="it-'+it.id+'"><span class="idx">0'+(i+1)+'</span>'+
+      '<div><div class="name">'+it.n+(it.v?'<span class="tagv">Veg</span>':'')+'</div><div class="desc">'+it.d+'</div></div>'+
+      '<div class="right"><span class="price">'+money(it.p)+'</span><span class="ctl" data-id="'+it.id+'"></span></div></div>';
+  }
+  function render(list,el){document.getElementById(el).innerHTML=list.map(row).join('')}
+  render(menu.conos,'list-conos');render(menu.combos,'list-combos');render(menu.beb,'list-beb');
+  function ctl(id){
+    var n=q[id]||0, it=all[id];
+    if(!n) return '<button class="add" type="button" data-a="+" data-id="'+id+'" aria-label="Agregar '+it.n+'">Agregar</button>';
+    return '<span class="qty"><button type="button" data-a="-" data-id="'+id+'" aria-label="Quitar uno de '+it.n+'">−</button><output aria-live="polite">'+n+'</output><button type="button" data-a="+" data-id="'+id+'" aria-label="Agregar otro '+it.n+'">+</button></span>';
+  }
+  function update(){
+    document.querySelectorAll('.ctl').forEach(function(c){c.innerHTML=ctl(c.dataset.id)});
+    var count=0,total=0;
+    Object.keys(q).forEach(function(k){count+=q[k];total+=q[k]*all[k].p});
+    cCount.textContent=count+(count===1?' producto':' productos');
+    cTotal.textContent=money(total);sTotal.textContent=money(total);payBtn.textContent='Pagar '+money(total);
+    cart.classList.toggle('empty',count===0);
+    lines.innerHTML=Object.keys(q).filter(function(k){return q[k]}).map(function(k){
+      return '<div class="line"><span><b>'+q[k]+' ×</b> '+all[k].n+'</span><span>'+money(q[k]*all[k].p)+'</span></div>';
+    }).join('');
+  }
+  app.addEventListener('click',function(e){
+    var b=e.target.closest('[data-a]');if(!b)return;
+    var id=b.dataset.id;q[id]=Math.max(0,(q[id]||0)+(b.dataset.a==='+'?1:-1));update();
+  });
+  toSheet.onclick=function(){sheet.classList.add('open');closeSheet.focus()};
+  closeSheet.onclick=function(){sheet.classList.remove('open')};
+  document.querySelectorAll('.pay button').forEach(function(b){b.onclick=function(){
+    document.querySelectorAll('.pay button').forEach(function(o){o.classList.toggle('on',o===b);o.setAttribute('aria-checked',o===b?'true':'false')});
+  }});
+  var no=26, t1, t2;
+  payBtn.onclick=function(){
+    no++;orderNo.textContent=String(no).padStart(3,'0');
+    sheet.classList.remove('open');doneSheet.classList.add('open');
+    st2.className='';st3.className='';
+    clearTimeout(t1);clearTimeout(t2);
+    t1=setTimeout(function(){st2.className='on'},1500);
+    t2=setTimeout(function(){st3.className='on'},3500);
+  };
+  newOrder.onclick=function(){q={};update();doneSheet.classList.remove('open')};
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){sheet.classList.remove('open')}});
+  // Estado inicial de ejemplo: un combo en el pedido
+  q.cp=1;update();
+})();
+</script>
+</body>
+</html>

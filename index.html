@@ -1,0 +1,1746 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="isotipo.png">
+<title>Habla Chicharroni</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Amarillo = marca · grafito = contraste y números · crema = fondo · rojo = acento puntual · kraft = producto */
+  --amarillo:#FDC404;
+  --amarillo-suave:rgba(48,46,41,.07);
+  --grafito:#302E29;
+  --grafito-2:#3B3934;
+  --crema:#F9CE35;
+  --blanco:rgba(255,250,232,.42);
+  --rojo:#E0301E;
+  --kraft:#C9A47A;
+  --linea:rgba(48,46,41,.16);
+  --texto-2:#5A5340;
+  --display:"Bowlby One", "Arial Black", Impact, sans-serif;
+  --body:"Manrope", "Helvetica Neue", Arial, sans-serif;
+  --r:22px;
+  /* Layout: landing moderna; secciones amplias, contenedor de 1180px, tarjetas redondeadas con sombra suave */
+  color-scheme: light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--crema);color:var(--grafito);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+a:focus-visible{outline:3px solid var(--amarillo);outline-offset:3px;border-radius:6px}
+h1,h2{font-family:var(--display);font-weight:400;line-height:1.04;letter-spacing:0;text-wrap:balance;margin:0}
+h3{font-family:var(--body);line-height:1.2;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,50px)}
+h3{font-size:20px;font-weight:800}
+p{margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+section{padding:120px 0}
+.num{font-variant-numeric:tabular-nums}
+
+/* Nav flotante */
+.nav{position:sticky;top:14px;z-index:20;padding:0 24px}
+.nav-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:8px;padding:10px 10px 10px 22px;background:rgba(249,206,53,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--linea);border-radius:999px;box-shadow:none}
+.logo{font-family:var(--display);font-weight:400;font-size:17px;letter-spacing:0;margin-right:auto;white-space:nowrap}
+.logo i{font-style:normal;margin-left:5px}
+.links{display:flex;gap:4px;overflow-x:auto}
+.links a{text-decoration:none;font-weight:600;font-size:14px;padding:8px 14px;border-radius:999px;white-space:nowrap;color:var(--texto-2)}
+.links a:hover{background:var(--amarillo-suave);color:var(--grafito)}
+.cta{background:var(--grafito);color:#F9CE35!important;font-weight:700;font-size:14px;padding:10px 18px;border-radius:999px;text-decoration:none;white-space:nowrap}
+.cta:hover{background:#000}
+
+/* Hero */
+.hero{padding:64px 0 100px}
+.hero .hg{display:block}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;padding:7px 14px;border-radius:999px;border:1px solid var(--grafito)}
+.pill .dot{width:8px;height:8px;border-radius:50%;background:var(--rojo)}
+.hero h1{font-size:clamp(50px,9vw,124px);letter-spacing:0;margin:26px 0 24px}
+.hero h1 .hl{position:relative;white-space:nowrap}
+.hero h1 .hl{color:var(--grafito)}
+.hero h1 span{position:relative;z-index:0}
+.hero .lead{font-size:21px;color:var(--texto-2);max-width:46ch}
+.hero .actions{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;font-weight:700;padding:15px 24px;border-radius:999px;text-decoration:none;font-size:16px}
+.btn.dark{background:var(--grafito);color:#F9CE35}
+.btn.light{background:rgba(255,255,255,.35);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.7)}
+.btn:hover{transform:translateY(-1px)}
+.btn{transition:transform .2s}
+.stage{position:relative;background:var(--amarillo);border-radius:40px;padding:36px 30px 0;box-shadow:0 40px 80px -30px rgba(160,120,0,.45)}
+.stage img{width:100%;max-width:470px;margin:0 auto}
+.chip{position:absolute;background:var(--blanco);border-radius:20px;padding:14px 18px;box-shadow:0 18px 40px rgba(48,46,41,.16);display:flex;flex-direction:column;line-height:1.2}
+.chip b{font-family:var(--display);font-size:28px;font-weight:800;letter-spacing:-.02em}
+.chip small{font-size:12.5px;font-weight:600;color:var(--texto-2)}
+.chip.a{left:-34px;top:70px}
+.chip.b{right:-26px;bottom:90px}
+
+/* Franja de cifras */
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--grafito);border-bottom:1px solid var(--grafito);margin-top:80px}
+.strip div{padding:26px 28px 26px 0;border-right:1px solid var(--linea);margin-right:28px}
+.strip div:last-child{border-right:0}
+.strip b{display:block;font-family:var(--display);font-size:30px;font-weight:400}
+.strip small{font-size:14px;color:var(--texto-2);font-weight:600}
+
+/* Encabezados */
+.head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:56px}
+.head.one{grid-template-columns:1fr;max-width:820px}
+.label{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--texto-2);margin-bottom:18px;display:flex;gap:10px;align-items:center}
+.label:before{content:"";width:28px;height:1px;background:var(--grafito)}
+.head p{font-size:19px;color:var(--texto-2);max-width:56ch}
+
+/* Tarjetas */
+.grid{display:grid;gap:20px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--blanco);border:1px solid var(--linea);border-radius:var(--r);padding:32px;display:flex;flex-direction:column;gap:12px}
+.card p{color:var(--texto-2);font-size:16px}
+.icon{width:48px;height:48px;border-radius:50%;border:1px solid var(--grafito);display:grid;place-items:center;font-family:var(--body);font-weight:800;font-size:15px}
+.big{font-family:var(--display);font-weight:400;font-size:40px;letter-spacing:0;line-height:1}
+
+/* Etiquetas */
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:999px;width:fit-content}
+.tag:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.tag.dato{background:#E4F3E7;color:#1D7A3E}
+.tag.sup{background:#FDE7E3;color:#C2311F}
+.src{font-size:13px;color:var(--texto-2)}
+.src a{text-decoration:underline;text-underline-offset:2px}
+
+/* Oscuro */
+.dark{background:var(--grafito);color:var(--crema)}
+.dark .label{color:#B9B1A0}
+.dark .label:before{background:#F9CE35}
+.dark .head p,.dark .card p,.dark .src{color:#B9B1A0}
+.dark .card{background:var(--grafito-2);border-color:rgba(255,255,255,.07)}
+.dark .big{color:var(--amarillo)}
+.dark .tag.dato{background:rgba(120,220,150,.12);color:#8FE3A8}
+.dark .tag.sup{background:rgba(255,120,100,.14);color:#FF9C8C}
+
+/* Producto */
+.menu{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-auto-rows:1fr;gap:20px}
+.prod{border-radius:var(--r);padding:30px;display:flex;flex-direction:column;justify-content:space-between;gap:30px;min-height:220px;background:var(--blanco);border:1px solid var(--linea)}
+.prod.star{grid-row:span 2;background:var(--grafito);color:#F9CE35;border:0}
+.prod.kraft{background:rgba(201,164,122,.38);border:1px solid var(--linea)}
+.prod .price{font-family:var(--display);font-weight:400;font-size:38px;letter-spacing:0;line-height:1}
+.prod.star .price{font-size:62px}
+.prod p{color:var(--texto-2);font-size:15px;margin-top:6px}
+.prod.star p{color:#D8CFAE}
+
+/* Tablas */
+.tbl{overflow-x:auto;background:var(--blanco);border:1px solid var(--linea);border-radius:var(--r)}
+table{border-collapse:collapse;width:100%;font-size:15.5px;min-width:600px}
+th,td{padding:18px 24px;text-align:left;border-bottom:1px solid var(--linea)}
+th{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--texto-2)}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+tr.us td{background:var(--amarillo-suave);font-weight:800}
+tr.us td:first-child{border-radius:0 0 0 var(--r)}
+tr.us td:last-child{border-radius:0 0 var(--r) 0}
+
+/* Inversión: barra segmentada */
+.stack{display:flex;height:64px;border-radius:18px;overflow:hidden;margin:6px 0 28px}
+.stack span{display:block;height:100%}
+.legend{display:grid;grid-template-columns:repeat(2,1fr);gap:4px 40px}
+.legend div{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--linea);font-size:15.5px}
+.legend i{width:12px;height:12px;border-radius:4px;flex:none}
+.legend b{margin-left:auto;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* Filas clave-valor */
+.kv{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:15.5px}
+.kv b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.kv.total{border:0;padding-top:16px;font-size:17px}
+.kv.total b{color:var(--amarillo);font-size:20px}
+.dark .kv span{color:#D8D0BF}
+
+/* Escenarios */
+.scen .card{gap:4px}
+.scen .card.mid{background:var(--amarillo);color:var(--grafito);transform:translateY(-12px);box-shadow:0 30px 60px -20px rgba(253,196,4,.35)}
+.scen .card.mid .big{color:var(--grafito)}
+.scen .card.mid .kv{border-color:rgba(48,46,41,.14)}
+.scen .card.mid .kv span{color:var(--grafito)}
+.scen .badge{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;opacity:.7;margin-bottom:6px}
+.scen .big{margin-bottom:18px}
+
+.be{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center;background:var(--amarillo);color:var(--grafito);border-radius:var(--r);padding:40px 44px;margin-top:20px}
+.be .big{color:var(--grafito);font-size:clamp(60px,8vw,110px)}
+.be p{font-size:18px;max-width:46ch}
+
+/* Timeline */
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;position:relative}
+.timeline:before{content:"";position:absolute;left:0;right:0;top:22px;height:2px;background:var(--linea)}
+.tl{position:relative;padding-top:58px}
+.tl:before{content:"";position:absolute;left:0;top:12px;width:22px;height:22px;border-radius:50%;background:var(--grafito);border:5px solid var(--crema);box-shadow:0 0 0 1px var(--grafito)}
+.tl .when{font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--texto-2)}
+.tl h3{margin:6px 0 12px}
+.tl ul{margin:0;padding-left:18px;color:var(--texto-2);font-size:15.5px}
+
+/* Expansión */
+.exp .card .big{font-size:56px}
+.exp .card.dk{background:var(--grafito);color:var(--crema);border:0}
+.exp .card.dk p{color:#B9B1A0}
+.exp .row{display:flex;justify-content:space-between;gap:12px;font-size:15px;padding:10px 0;border-top:1px solid var(--linea)}
+.exp .card.dk .row{border-color:rgba(255,255,255,.1)}
+.exp .row b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.neg{color:var(--rojo)}
+.exp .card.dk .neg{color:#FF9C8C}
+
+/* Marca */
+.brand{max-width:1180px}
+.brand .panel{background:var(--amarillo);border-radius:40px;padding:40px 30px 0;position:relative}
+.brand .panel img{max-width:380px;margin:0 auto}
+.quote{position:absolute;top:28px;right:-20px;max-width:250px;background:var(--blanco);border-radius:22px 22px 22px 6px;padding:16px 18px;font-weight:700;font-size:16px;line-height:1.35;box-shadow:0 18px 40px rgba(48,46,41,.16)}
+.person{display:flex;gap:16px;align-items:center;padding:22px;border-radius:22px;background:var(--blanco);border:1px solid var(--linea);margin-top:28px}
+.avatar{width:54px;height:54px;border-radius:50%;background:var(--grafito);color:var(--amarillo);display:grid;place-items:center;font-family:var(--display);font-size:18px;flex:none}
+.person p{font-size:15px;color:var(--texto-2)}
+
+.mkt{margin-top:32px;padding:30px;border:1px dashed var(--grafito);border-radius:var(--r);display:flex;flex-direction:column;gap:10px}
+.mkt p{color:var(--texto-2);font-size:17px}
+/* Flujo del sistema */
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:0;align-items:stretch;margin:8px 0 20px}
+.fs{position:relative;display:flex;flex-direction:column;gap:8px;padding:26px 22px;border:1px solid var(--grafito);border-right:0;background:#FBDE80}
+.fs:first-child{border-radius:var(--r) 0 0 var(--r)}
+.fs:last-child{border-right:1px solid var(--grafito);border-radius:0 var(--r) var(--r) 0}
+.fs:not(:last-child):after{content:"";position:absolute;right:-13px;top:50%;width:24px;height:24px;background:inherit;border-top:1px solid var(--grafito);border-right:1px solid var(--grafito);transform:translateY(-50%) rotate(45deg);z-index:2}
+.fs.hot{background:var(--grafito);color:#F9CE35}
+.fs.hot p{color:#D8CFAE}
+.fs .n{font-family:var(--display);font-size:13px;width:30px;height:30px;border-radius:50%;border:1px solid currentColor;display:grid;place-items:center}
+.fs h3{font-size:19px}
+.fs p{font-size:14.5px;color:var(--texto-2);line-height:1.45}
+.fs .t{margin-top:auto;font-family:var(--display);font-size:22px}
+.clock{display:flex;align-items:center;gap:24px;flex-wrap:wrap;padding:22px 28px;border-radius:var(--r);background:var(--grafito);color:#F9CE35}
+.clock .big{color:#F9CE35}
+.clock p{color:#D8CFAE;max-width:60ch}
+@media (max-width:980px){
+  .flow{grid-template-columns:1fr}
+  .fs{border-right:1px solid var(--grafito);border-bottom:0;border-radius:0!important}
+  .fs:first-child{border-radius:var(--r) var(--r) 0 0!important}
+  .fs:last-child{border-bottom:1px solid var(--grafito);border-radius:0 0 var(--r) var(--r)!important}
+  .fs:not(:last-child):after{right:auto;left:50%;top:auto;bottom:-13px;transform:translateX(-50%) rotate(135deg)}
+}
+/* Proceso interactivo */
+.proc{margin:8px 0 10px}
+.proc-top{display:flex;gap:24px;align-items:center;flex-wrap:wrap;margin-bottom:20px}
+.proc-steps{position:relative;flex:1;min-width:300px;display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.proc-line{position:absolute;left:10%;right:10%;top:44px;height:3px;background:rgba(48,46,41,.18);border-radius:3px;z-index:0}
+.proc-line i{display:block;height:100%;width:0;background:var(--grafito);border-radius:3px;transition:width .6s ease}
+.ps{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:10px;background:none;border:0;padding:0;cursor:pointer;font:700 14px var(--body);color:var(--texto-2)}
+.ps svg{width:88px;height:88px;padding:16px;border-radius:50%;background:#FBDE80;border:1.5px solid var(--grafito);fill:#FFF6D6;stroke:var(--grafito);stroke-width:2.2;stroke-linejoin:round;transition:transform .3s,background .3s}
+.ps svg .ln{fill:none;stroke-linecap:round}
+.ps svg .kr{fill:#C9A47A}
+.ps svg .bub{fill:#F9CE35;stroke:none;opacity:0}
+.ps:hover svg{transform:translateY(-4px)}
+.ps.on{color:var(--grafito)}
+.ps.on svg{background:var(--grafito);fill:#F9CE35;stroke:#F9CE35;transform:scale(1.08)}
+.ps.on svg .kr{fill:#C9A47A}
+.ps.on svg .bub{opacity:1;animation:bub 1.1s infinite ease-in}
+.ps.on svg .b2{animation-delay:.35s}.ps.on svg .b3{animation-delay:.7s}
+@keyframes bub{0%{transform:translateY(4px);opacity:0}30%{opacity:1}100%{transform:translateY(-14px);opacity:0}}
+.ps.done svg{background:#FFF6D6}
+.play{display:inline-flex;align-items:center;gap:10px;background:var(--grafito);color:#F9CE35;border:0;border-radius:999px;padding:16px 26px;font:800 16px var(--body);cursor:pointer;white-space:nowrap}
+.play:hover{background:#000}
+.play:focus-visible,.ps:focus-visible,.seg button:focus-visible{outline:3px solid var(--grafito);outline-offset:3px}
+.proc-panel{display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center;background:var(--grafito);color:#F9CE35;border-radius:var(--r);padding:30px 34px;min-height:150px}
+.pp-n{font-family:var(--display);font-size:72px;line-height:1}
+.pp-when{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#B9B1A0;margin-bottom:6px}
+.pp-body h3{font-family:var(--display);font-weight:400;font-size:26px;margin-bottom:8px}
+.pp-body p{color:#D8CFAE;max-width:58ch}
+.timer{text-align:right}
+.timer small{display:block;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#B9B1A0}
+.timer b{font-family:var(--display);font-weight:400;font-size:48px}
+.pp-body,.pp-n{animation:fadein .35s ease}
+@keyframes fadein{from{transform:translateY(6px)}to{transform:none}}
+
+/* Simulador */
+.calc{display:grid;grid-template-columns:.9fr 1.1fr;gap:20px;margin-top:40px}
+.calc-in,.calc-out{background:var(--grafito-2);border:1px solid rgba(255,255,255,.07);border-radius:var(--r);padding:34px;display:flex;flex-direction:column;gap:22px}
+.calc-in h2{color:var(--crema)}
+.ctl{display:grid;grid-template-columns:1fr auto;gap:10px 16px;align-items:center}
+.ctl label,.ctl .lbl{font-weight:700;font-size:15px;color:#D8D0BF}
+.ctl output{font-family:var(--display);font-size:22px;color:#F9CE35}
+.ctl input{grid-column:1 / -1;width:100%;accent-color:#F9CE35;height:28px;cursor:pointer}
+.seg{display:flex;gap:6px;background:rgba(255,255,255,.06);padding:5px;border-radius:999px}
+.seg button{border:0;background:none;color:#D8D0BF;font:800 15px var(--body);padding:8px 18px;border-radius:999px;cursor:pointer}
+.seg button.on{background:#F9CE35;color:var(--grafito)}
+.meter .mt-top{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:#B9B1A0;margin-bottom:10px}
+.meter .mt-top b{color:#F9CE35}
+.mt-bar{position:relative;height:16px;border-radius:999px;background:rgba(255,255,255,.08)}
+.mt-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:999px;background:#F9CE35;transition:width .3s,background .3s}
+.mt-bar i.low{background:#FF9C8C}
+.mt-bar em{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--crema);transition:left .3s}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:rgba(255,255,255,.08);border-radius:18px;overflow:hidden}
+.res div{background:var(--grafito-2);padding:18px 20px;display:flex;flex-direction:column;gap:4px}
+.res small{font-size:13px;color:#B9B1A0;font-weight:600}
+.res b{font-family:var(--display);font-weight:400;font-size:26px;color:var(--crema)}
+.res b.neg{color:#FF9C8C}
+.res b.pos{color:#F9CE35}
+@media (max-width:980px){
+  .calc{grid-template-columns:1fr}
+  .proc-panel{grid-template-columns:1fr;gap:12px}
+  .timer{text-align:left}
+}
+@media (max-width:600px){
+  .proc-steps{grid-template-columns:repeat(5,1fr);gap:4px}
+  .ps svg{width:56px;height:56px;padding:10px}
+  .ps span{font-size:11px}
+  .proc-line{top:28px}
+  .res{grid-template-columns:1fr}
+}
+/* Cierre */
+.close{padding:40px 0 120px}
+.close .box{background:var(--grafito);color:var(--crema);border-radius:44px;padding:80px 64px;display:grid;grid-template-columns:1.2fr .8fr;gap:56px}
+.close h2{font-size:clamp(36px,5vw,64px)}
+.close h2 em{font-style:normal;color:var(--amarillo)}
+.close p{color:#B9B1A0;font-size:18px;margin-top:22px;max-width:46ch}
+.sources{list-style:none;margin:0;padding:0;font-size:14px}
+.sources li{padding:9px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.sources a{text-decoration:none;color:#D8D0BF}
+.sources a:hover{color:var(--amarillo)}
+footer{padding:0 0 40px;font-size:14px;color:var(--texto-2)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+@media (max-width:980px){
+  section{padding:88px 0}
+  .links{display:none}
+  .hero .hg,.head,.brand,.close .box,.be{grid-template-columns:1fr}
+  .stage{max-width:520px;margin:0 auto}
+  .chip.a{left:-10px}.chip.b{right:-10px}
+  .g3,.g4{grid-template-columns:repeat(2,1fr)}
+  .strip{grid-template-columns:repeat(2,1fr)}
+  .strip div:nth-child(2){border-right:0}
+  .strip div:nth-child(-n+2){border-bottom:1px solid var(--linea)}
+  .menu{grid-template-columns:1fr 1fr}
+  .prod.star{grid-row:auto;grid-column:1 / -1}
+  .timeline{grid-template-columns:repeat(2,1fr);row-gap:40px}
+  .timeline:before{display:none}
+  .scen .card.mid{transform:none}
+  .quote{right:10px}
+  .close .box{padding:56px 32px}
+}
+@media (max-width:600px){
+  .g2,.g3,.g4,.menu,.timeline,.legend{grid-template-columns:1fr}
+  .strip{grid-template-columns:1fr}
+  .strip div{border-right:0!important;border-bottom:1px solid var(--linea)}
+  .strip div:last-child{border-bottom:0}
+  .card{padding:26px}
+  .chip{display:none}
+  .cta{display:none}
+}
+
+/* ===== Capa de transparencias ===== */
+body{background:#F9CE35}
+body:before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none;
+  background:
+   radial-gradient(40% 35% at 12% 18%,rgba(255,244,200,.85),transparent 70%),
+   radial-gradient(35% 30% at 88% 12%,rgba(255,170,40,.45),transparent 70%),
+   radial-gradient(45% 40% at 75% 85%,rgba(255,236,170,.75),transparent 70%),
+   radial-gradient(30% 30% at 20% 90%,rgba(240,150,30,.30),transparent 70%),
+   #F9CE35}
+section,header{position:relative;background:transparent}
+.dark{background:linear-gradient(160deg,rgba(48,46,41,.97),rgba(38,36,32,.98));overflow:hidden;isolation:isolate}
+.dark:before,.dark:after{content:"";position:absolute;z-index:-1;border-radius:50%;filter:blur(90px);pointer-events:none}
+.dark:before{width:520px;height:520px;left:-140px;top:-160px;background:rgba(249,206,53,.22)}
+.dark:after{width:460px;height:460px;right:-120px;bottom:-160px;background:rgba(255,150,40,.16)}
+/* tarjetas de vidrio en secciones claras */
+.card,.tbl,.prod,.strip,.fs,.mkt,.person{background:rgba(255,255,255,.30);backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);border:1px solid rgba(255,255,255,.6);box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 20px 50px -24px rgba(120,80,0,.35)}
+.card:hover,.prod:hover{transform:translateY(-3px);box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 30px 60px -24px rgba(120,80,0,.45)}
+.card,.prod{transition:transform .3s,box-shadow .3s}
+.prod.kraft{background:linear-gradient(150deg,rgba(201,164,122,.55),rgba(201,164,122,.25));border-color:rgba(255,255,255,.45)}
+.prod.star{background:linear-gradient(150deg,rgba(48,46,41,.92),rgba(48,46,41,.78));border:1px solid rgba(255,255,255,.12);box-shadow:0 30px 60px -20px rgba(48,46,41,.5)}
+.strip{border-radius:var(--r);padding:0 8px}
+.strip div{border-color:rgba(48,46,41,.12)}
+tr.us td{background:rgba(48,46,41,.08)}
+/* tarjetas de vidrio en secciones oscuras */
+.dark .card,.calc-in,.calc-out{background:rgba(255,255,255,.05);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.10);box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 30px 60px -30px rgba(0,0,0,.6)}
+.res div{background:rgba(48,46,41,.6)}
+.scen .card.mid{background:linear-gradient(150deg,rgba(249,206,53,.95),rgba(249,206,53,.78));border-color:rgba(255,255,255,.5)}
+.be{background:linear-gradient(120deg,rgba(249,206,53,.95),rgba(255,214,90,.85));box-shadow:0 30px 70px -30px rgba(249,206,53,.55)}
+.proc-panel,.clock{background:linear-gradient(140deg,rgba(48,46,41,.94),rgba(48,46,41,.82));backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.08);box-shadow:0 30px 70px -30px rgba(48,46,41,.6)}
+.ps svg{background:rgba(255,255,255,.35);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-color:rgba(48,46,41,.5)}
+.close .box{background:linear-gradient(150deg,rgba(48,46,41,.95),rgba(48,46,41,.85));position:relative;overflow:hidden;isolation:isolate}
+.close .box:before{content:"";position:absolute;z-index:-1;width:520px;height:520px;right:-160px;top:-200px;border-radius:50%;background:rgba(249,206,53,.25);filter:blur(90px)}
+.nav-in{background:rgba(255,255,255,.28);border-color:rgba(255,255,255,.6);box-shadow:0 10px 40px -10px rgba(120,80,0,.25)}
+/* Hero con vidrio */
+.hero .hg{display:block}
+.glass-stack{position:relative;height:420px}
+.gc{position:absolute;width:280px;padding:22px 24px;border-radius:24px;background:rgba(255,255,255,.28);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border:1px solid rgba(255,255,255,.65);box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 30px 60px -25px rgba(120,80,0,.45);animation:float 7s ease-in-out infinite}
+.gc small{display:block;font-size:13px;font-weight:700;color:var(--texto-2)}
+.gc b{display:block;font-family:var(--display);font-weight:400;font-size:30px;white-space:nowrap;line-height:1.1;margin-top:4px}
+.gc.dk{background:rgba(48,46,41,.82);border-color:rgba(255,255,255,.12);color:#F9CE35}
+.gc.dk small{color:#D8CFAE}
+.gc.g1{left:0;top:10px}
+.gc.g2{right:0;top:140px;animation-delay:-2.3s}
+.gc.g3{left:30px;bottom:10px;animation-delay:-4.6s}
+.orb{position:absolute;border-radius:50%;filter:blur(2px);opacity:.9}
+.orb.o1{width:180px;height:180px;right:40px;top:0;background:radial-gradient(circle at 30% 30%,#FFF4C8,#F0A020 70%)}
+.orb.o2{width:110px;height:110px;left:120px;top:250px;background:radial-gradient(circle at 30% 30%,#FFE9A6,#C9A47A 75%)}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@media (prefers-reduced-motion: reduce){.gc{animation:none}}
+@media (max-width:980px){.hero .hg{grid-template-columns:1fr}.glass-stack{height:360px;max-width:460px}}
+@media (max-width:600px){.glass-stack{display:none}}
+
+.shot{margin:0;position:relative;border-radius:32px;overflow:hidden;border:1px solid rgba(255,255,255,.6);box-shadow:0 40px 90px -30px rgba(120,80,0,.5)}
+.shot img{width:100%;height:auto}
+.shot figcaption{position:absolute;left:18px;bottom:18px;font-size:13px;font-weight:700;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.35);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.6)}
+.team{display:grid;grid-template-columns:.8fr 1.2fr;gap:20px;margin:40px 0 20px;align-items:stretch}
+.team-img{display:flex;align-items:flex-end;justify-content:center;height:600px}
+.team-img img{height:100%;width:auto;object-fit:contain;filter:drop-shadow(0 30px 30px rgba(120,80,0,.35))}
+.team-txt{border-radius:var(--r);padding:40px;display:flex;flex-direction:column;justify-content:center;gap:16px;background:rgba(255,255,255,.30);backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);border:1px solid rgba(255,255,255,.6)}
+.team-txt p{font-size:18px;color:var(--texto-2);max-width:48ch}
+@media (max-width:980px){.team{grid-template-columns:1fr}.team-img{height:480px}}
+
+.cm{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px}
+.cm[hidden]{display:none}
+.cm-bg{position:absolute;inset:0;background:rgba(48,46,41,.45);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);opacity:0;transition:opacity .25s}
+.cm-phone{position:relative;width:min(400px,100%);height:min(820px,calc(100vh - 40px));border-radius:44px;padding:12px;background:#302E29;box-shadow:0 50px 100px -30px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.1) inset;transform:translateY(24px) scale(.97);opacity:0;transition:transform .3s,opacity .25s}
+.cm.on .cm-bg{opacity:1}
+.cm.on .cm-phone{transform:none;opacity:1}
+.cm-phone iframe{width:100%;height:100%;border:0;border-radius:34px;background:#F9CE35;display:block}
+.cm-x{position:absolute;top:-14px;right:-14px;width:44px;height:44px;border-radius:50%;border:0;background:#F9CE35;color:#302E29;font-size:18px;font-weight:800;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+@media (max-width:600px){.cm{padding:0}.cm-phone{width:100%;height:100%;border-radius:0;padding:0}.cm-phone iframe{border-radius:0}.cm-x{top:12px;right:12px}}
+@media (prefers-reduced-motion: reduce){.cm-bg,.cm-phone{transition:none}}
+
+.shot-btn{position:relative;display:inline-flex;align-items:center;gap:10px;padding:18px 30px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(48,46,41,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#F9CE35;font:800 18px var(--body);cursor:pointer;box-shadow:0 20px 50px -15px rgba(0,0,0,.5);transition:transform .2s,background .2s}
+.shot-btn:hover{background:#000;animation-play-state:paused;transform:translateY(-2px)}
+.shot-cta{display:flex;justify-content:center;margin-top:32px}
+.shot-btn{background:#302E29;animation:blink 1.6s ease-in-out infinite}
+@keyframes blink{0%,100%{box-shadow:0 0 0 0 rgba(48,46,41,.5),0 0 0 rgba(255,255,255,0);color:#F9CE35}50%{box-shadow:0 0 0 14px rgba(48,46,41,0),0 0 40px rgba(255,240,180,.9);color:#FFF4C8}}
+@media (prefers-reduced-motion: reduce){.shot-btn{animation:none}}
+.shot-btn:focus-visible{outline:3px solid #F9CE35;outline-offset:3px}
+@media (max-width:600px){.shot-btn{padding:14px 24px;font-size:16px}}
+.hero-logo{margin:28px 0 26px}
+.hero-logo img{width:clamp(300px,52vw,620px);height:auto;display:block}
+.logo img{height:34px;width:auto;display:block}
+
+.kiosk{display:grid;grid-template-columns:1fr;gap:20px;margin-top:60px}
+.kiosk .shot img{width:100%;height:auto}
+.kiosk-txt{border-radius:var(--r);padding:36px;display:flex;flex-direction:column;justify-content:center;gap:14px;background:rgba(255,255,255,.30);backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);border:1px solid rgba(255,255,255,.6)}
+.kiosk-txt p{color:var(--texto-2)}
+@media (max-width:980px){.kiosk{grid-template-columns:1fr}}
+
+.bh{font-size:15px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--texto-2);margin:56px 0 18px}
+.sw{min-width:0;border-radius:var(--r);aspect-ratio:4/3;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;border:1px solid rgba(255,255,255,.5);box-shadow:0 20px 50px -24px rgba(120,80,0,.35)}
+.sw img{width:80%;height:auto;max-height:70%;object-fit:contain}
+.sw span{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;opacity:.75}
+.pal{display:grid;grid-template-columns:repeat(5,1fr);border-radius:var(--r);overflow:hidden;box-shadow:0 20px 50px -24px rgba(120,80,0,.35);border:1px solid rgba(255,255,255,.5)}
+.pal div{padding:90px 20px 20px;display:flex;flex-direction:column;gap:2px}
+.pal b{font-size:18px}
+.pal span{font-variant-numeric:tabular-nums;font-weight:600}
+.pal small{font-size:13px;opacity:.75}
+.pk figure,.soc figure{margin:0;display:flex;flex-direction:column;gap:12px}
+.pk figure{background:rgba(255,255,255,.30);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.6);border-radius:var(--r);padding:24px}
+.art{width:100%;height:220px}
+figcaption{font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--texto-2);text-align:center}
+.soc{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;align-items:end}
+.pk1{background:rgba(255,255,255,.30);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.6);border-radius:var(--r);padding:24px}
+.post{aspect-ratio:1/1;background:#F9CE35;border-radius:var(--r);padding:28px;position:relative;overflow:hidden;box-shadow:0 30px 60px -24px rgba(120,80,0,.45);border:1px solid rgba(255,255,255,.5)}
+.post-logo{width:42%;height:auto}
+.post-t{font-family:var(--display);font-size:clamp(22px,2.4vw,32px);line-height:1.05;margin-top:16px;max-width:9ch;color:#302E29}
+.post-s{font-weight:700;margin-top:10px;color:#302E29}
+.post-c{position:absolute;right:-6%;bottom:-6%;width:52%}
+.post-c .art{height:auto}
+.story{aspect-ratio:9/16;background:#302E29;border-radius:var(--r);padding:24px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;box-shadow:0 30px 60px -24px rgba(0,0,0,.5)}
+.st-iso{width:60%;border-radius:50%}
+.st-t{font-family:var(--display);color:#F4E8C9;font-size:24px;line-height:1.05}
+.st-t span{color:#F9CE35;font-size:46px}
+.st-logo{width:80%}
+@media (max-width:980px){.pal{grid-template-columns:repeat(2,1fr)}.soc{grid-template-columns:1fr 1fr}.pk{grid-template-columns:repeat(2,1fr)!important}}
+@media (max-width:600px){.pal,.soc{grid-template-columns:1fr}.pk{grid-template-columns:1fr!important}}
+
+.qrcard{background:#302E29;border-radius:22px;padding:22px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;box-shadow:0 20px 40px -20px rgba(0,0,0,.5)}
+.qr-logo{width:70%}
+.qrbox{background:#F9CE35;padding:14px;border-radius:14px;width:78%}
+.qrsvg{width:100%;height:auto;display:block}
+.qr-t{font-family:var(--display);color:#F9CE35;font-size:18px;line-height:1.1}
+.qr-s{color:#D8CFAE;font-size:13px;font-weight:700}
+
+.wfbox{margin-top:20px;border-radius:var(--r);padding:34px;background:rgba(255,255,255,.05);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.10)}
+.wf-h{display:grid;grid-template-columns:1fr 1.2fr;gap:30px;align-items:end;margin-bottom:20px}
+.wf-h h3{font-family:var(--display);font-weight:400;font-size:clamp(24px,2.8vw,34px);color:#F4E8C9}
+.wf-h p{color:#B9B1A0}
+.wf-h b{color:#F9CE35}
+.wf{width:100%;height:auto;display:block}
+@media (max-width:980px){.wf-h{grid-template-columns:1fr}}
+
+.merch{grid-template-columns:1fr 1fr}
+.tote2{height:240px}
+.capimg{width:100%;height:220px;object-fit:contain}
+.merch3{grid-template-columns:repeat(3,1fr)}
+@media (max-width:980px){.merch,.merch3{grid-template-columns:1fr;max-width:none}}
+@media (max-width:600px){.merch,.merch3{grid-template-columns:1fr}}
+
+.mkt h4{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--texto-2);margin-top:18px}
+.serie-tema{font-family:var(--display);font-size:clamp(22px,2.6vw,30px);line-height:1.1;color:var(--grafito)!important}
+.serie{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.serie p,.fam p,.eps p,.fmt li{font-size:15.5px;color:var(--texto-2)}
+.fam{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.fam div{background:rgba(255,255,255,.35);border:1px solid rgba(255,255,255,.6);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:2px}
+.fam b{font-size:17px}.fam span{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--texto-2)}
+.eps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.eps li{background:rgba(255,255,255,.35);border:1px solid rgba(255,255,255,.6);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:4px}
+.eps li:last-child{background:#302E29;color:#F9CE35}.eps li:last-child p{color:#D8CFAE}
+.eps .en{font-family:var(--display);font-size:22px;line-height:1}
+.fmt{margin:0;padding-left:20px}
+@media (max-width:980px){.serie,.fam,.eps{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.serie,.fam,.eps{grid-template-columns:1fr}}
+
+.camp{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.camp div{background:rgba(255,255,255,.35);border:1px solid rgba(255,255,255,.6);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:4px}
+.camp .cn{font-family:var(--display);font-size:20px;line-height:1}
+.camp b{font-size:16px}
+.camp p{font-size:14.5px;color:var(--texto-2)}
+.pres-row{display:flex;justify-content:center;margin-top:24px}
+.pres-row .btn{border:0;cursor:pointer;font:700 16px var(--body)}
+.pres-card{position:relative;width:min(1040px,100%);max-height:calc(100vh - 40px);overflow:auto;background:rgba(255,250,232,.92);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.7);border-radius:32px;padding:40px;display:flex;flex-direction:column;gap:14px;transform:translateY(24px);opacity:0;transition:transform .3s,opacity .25s;box-shadow:0 50px 100px -30px rgba(0,0,0,.5)}
+.cm.on .pres-card{transform:none;opacity:1}
+.pres-card .cm-x{top:18px;right:18px}
+.pres-empty{color:var(--texto-2);font-size:18px;padding:40px 0;border-top:1px solid var(--linea);border-bottom:1px solid var(--linea)}
+@media (max-width:980px){.camp{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){.camp{grid-template-columns:1fr}}
+
+.lucho{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.lucho div{background:rgba(255,255,255,.35);border:1px solid rgba(255,255,255,.6);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:4px}
+.lucho div:last-child{background:#302E29;color:#F9CE35}.lucho div:last-child p{color:#D8CFAE}
+.lucho p{font-size:14.5px;color:var(--texto-2)}
+@media (max-width:980px){.lucho{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.lucho{grid-template-columns:1fr}}
+
+.lucho-wrap{display:grid;grid-template-columns:260px 1fr;gap:24px;align-items:center}
+.lucho-img{width:100%;height:auto;max-height:620px;object-fit:contain;filter:drop-shadow(0 30px 30px rgba(120,80,0,.35))}
+.lucho-wrap .lucho{grid-template-columns:repeat(2,1fr)}
+@media (max-width:980px){.lucho-wrap{grid-template-columns:1fr}.lucho-img{max-height:460px}}
+.fam-img{width:100%;height:260px;object-fit:contain;object-position:bottom;margin-bottom:10px;filter:drop-shadow(0 20px 20px rgba(120,80,0,.3))}
+.fam{align-items:stretch}
+
+.tito{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center}
+.tito-img{width:100%;height:auto;max-height:520px;object-fit:contain;filter:drop-shadow(0 30px 30px rgba(120,80,0,.35))}
+.tito-txt{background:#302E29;color:#F9CE35;border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:6px}
+.tito-txt b{font-family:var(--display);font-weight:400;font-size:32px}
+.tito-txt span{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#D8CFAE}
+.tito-txt p{color:#D8CFAE;font-size:16px}
+@media (max-width:980px){.tito{grid-template-columns:1fr}}
+
+/* Ventanas de números */
+.doors{align-items:stretch}
+.door{text-align:left;cursor:pointer;border-radius:var(--r);padding:30px;display:flex;flex-direction:column;gap:8px;min-height:240px;background:rgba(255,255,255,.30);backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);border:1px solid rgba(255,255,255,.6);box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 20px 50px -24px rgba(120,80,0,.35);font:inherit;color:var(--grafito);transition:transform .25s,box-shadow .25s}
+.door:hover{transform:translateY(-4px);box-shadow:0 30px 60px -24px rgba(120,80,0,.5)}
+.door:focus-visible{outline:3px solid var(--grafito);outline-offset:3px}
+.door.dk{background:linear-gradient(150deg,rgba(48,46,41,.95),rgba(48,46,41,.85));color:#F9CE35;border-color:rgba(255,255,255,.12)}
+.door-k{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.7}
+.door b{font-size:20px;font-weight:800}
+.door-v{font-family:var(--display);font-size:clamp(34px,4vw,52px);line-height:1;margin-top:auto}
+.door-go{font-weight:800;font-size:14px}
+.mw{position:relative;width:min(860px,100%);max-height:calc(100vh - 40px);overflow:auto;background:rgba(255,248,224,.94);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.7);border-radius:32px;padding:40px;display:flex;flex-direction:column;gap:16px;transform:translateY(24px);opacity:0;transition:transform .3s,opacity .25s;box-shadow:0 50px 100px -30px rgba(0,0,0,.5)}
+.mw.wide{width:min(1120px,100%)}
+.cm.on .mw{transform:none;opacity:1}
+.mw .cm-x{top:0;position:sticky;margin-left:auto;margin-bottom:-44px;z-index:2;flex:none;width:44px;height:44px}
+.mw h2{font-size:clamp(28px,3.4vw,44px)}
+.mw-lead{color:var(--texto-2);font-size:17px;max-width:62ch}
+.mw-note{color:var(--texto-2);font-size:14px}
+.mw .card{background:rgba(255,255,255,.55)}
+.mw .stack{display:flex;height:48px;border-radius:14px;overflow:hidden}
+.mw .stack span{display:block;height:100%;transition:width .3s}
+.etable{display:flex;flex-direction:column}
+.er{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:8px 0;border-bottom:1px solid var(--linea);font-size:15px}
+.er>span{display:flex;align-items:center;gap:8px}
+.er .dot{width:10px;height:10px;border-radius:3px;flex:none}
+.er.tot{border-bottom:0;padding-top:12px;font-size:16px}
+.er.tot b{font-family:var(--display);font-weight:400;font-size:22px;white-space:nowrap}
+.cell{display:inline-flex;align-items:center;gap:6px}
+.cell input{width:110px;text-align:right;font:700 15px var(--body);font-variant-numeric:tabular-nums;padding:8px 10px;border-radius:10px;border:1px solid rgba(48,46,41,.25);background:#FFE58A;color:var(--grafito)}
+.cell input:focus{outline:2px solid var(--grafito);background:#FFF0B3}
+.cell span{font-size:13px;font-weight:700;color:var(--texto-2);min-width:24px}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pbox{background:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.7);border-radius:22px;padding:22px}
+.pbox h3{margin-bottom:8px}
+.pbox .cell input{width:92px}
+.be2{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;background:#302E29;color:#F9CE35;border-radius:22px;padding:26px 30px;margin-top:16px}
+.be2 .big{font-family:var(--display);font-size:clamp(56px,7vw,96px);line-height:1;color:#F9CE35}
+.be2 h3{font-size:22px;margin-bottom:6px}
+.be2 p{color:#D8CFAE}
+.be2 b{color:#F9CE35}
+.sc-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:8px}
+.sc-head .seg{background:rgba(48,46,41,.08)}
+.sc-head .seg button{color:var(--grafito)}
+.sc-head .seg button.on{background:#302E29;color:#F9CE35}
+.esc{display:flex;flex-direction:column;overflow-x:auto}
+.eh,.erow{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--linea);min-width:560px}
+.eh b{font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;text-align:right}
+.erow b{text-align:right;font-variant-numeric:tabular-nums;font-size:15.5px}
+.erow b.neg{color:#C2311F}
+.erow .cell{justify-content:flex-end}
+.mw-foot{display:flex;justify-content:flex-end}
+.reset{background:none;border:1px solid var(--grafito);border-radius:999px;padding:10px 18px;font:700 14px var(--body);cursor:pointer;color:var(--grafito)}
+.reset:hover{background:var(--grafito);color:#F9CE35}
+@media (max-width:980px){.pgrid{grid-template-columns:1fr}.be2{grid-template-columns:1fr}}
+@media (max-width:600px){.mw{padding:26px 18px;border-radius:22px}.cm{padding:8px}}
+
+.brow{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:32px}
+.mbtn{border:0;cursor:pointer;font:700 16px var(--body)}
+.btn.light.mbtn{border:1px solid rgba(255,255,255,.7)}
+.msec{margin-top:40px;padding-top:30px;border-top:1px solid var(--linea)}
+.mw .head{grid-template-columns:1fr;gap:12px;margin-bottom:24px}
+.mw .head h2{font-size:clamp(24px,2.8vw,34px)}
+.mw .grid.g3,.mw .grid.g4{grid-template-columns:repeat(3,1fr)}
+.teaser{display:grid;grid-template-columns:220px 1fr;gap:32px;align-items:end;margin-top:36px}
+.teaser-img{width:100%;height:auto;max-height:520px;object-fit:contain;filter:drop-shadow(0 30px 30px rgba(120,80,0,.35))}
+.teaser-txt{display:flex;flex-direction:column;gap:12px;padding-bottom:20px}
+.teaser-txt p{font-size:18px;color:var(--texto-2);max-width:60ch}
+@media (max-width:980px){.teaser{grid-template-columns:1fr}.teaser-img{max-height:380px}.mw .grid.g3,.mw .grid.g4{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.mw .grid.g3,.mw .grid.g4{grid-template-columns:1fr}}
+.mw .grid.g4.bl{grid-template-columns:repeat(4,1fr)}
+@media (max-width:980px){.mw .grid.g4.bl{grid-template-columns:1fr 1fr}}
+
+.uni{margin-top:60px;display:flex;flex-direction:column;align-items:center;gap:20px}
+.uni-head{text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
+.uni-head h3{font-family:var(--display);font-weight:400;font-size:clamp(28px,3.4vw,42px)}
+.uni-head p{color:var(--texto-2)}
+.uni-fig{position:relative;width:min(900px,100%);height:600px;display:flex;justify-content:center}
+.uni-fig img{height:100%;width:auto;filter:drop-shadow(0 30px 30px rgba(120,80,0,.35))}
+.ucall{position:absolute;width:calc(50% - 150px);display:flex;flex-direction:column;gap:2px;transform:translateY(-50%)}
+.ucall b{font-size:16px}
+.ucall span{font-size:13.5px;color:var(--texto-2)}
+.ucall.l{left:0;text-align:right;padding-right:20px}
+.ucall.r{right:0;padding-left:20px}
+.ucall:after{content:"";position:absolute;top:50%;height:1.5px;background:var(--grafito);width:90px}
+.ucall:before{content:"";position:absolute;top:calc(50% - 4px);width:9px;height:9px;border-radius:50%;background:var(--grafito)}
+.ucall.l:after{right:-90px}.ucall.l:before{right:-96px}
+.ucall.r:after{left:-90px}.ucall.r:before{left:-96px}
+@media (max-width:760px){.uni-fig{height:auto;flex-direction:column;align-items:center}.uni-fig img{height:420px}.ucall{position:static;transform:none;width:100%;text-align:left!important;padding:8px 0!important;border-top:1px solid var(--linea)}.ucall:after,.ucall:before{display:none}}
+
+.oicw{width:58px;height:58px;border-radius:16px;background:#302E29;display:grid;place-items:center}
+.oic{width:34px;height:34px;fill:none;stroke:#F9CE35;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.hchart{width:100%;height:auto;margin-top:8px}
+#mOper .grid.g4{grid-template-columns:repeat(4,1fr)}
+@media (max-width:980px){#mOper .grid.g4{grid-template-columns:1fr 1fr}}
+
+.uni-seg{background:rgba(48,46,41,.08)}
+.uni-seg button{color:var(--grafito)}
+.uni-seg button.on{background:#302E29;color:#F9CE35}
+.uni-fig::before{content:"";position:absolute;left:50%;top:4%;width:340px;height:92%;transform:translateX(-50%);border-radius:200px;background:#302E29;opacity:0;transition:opacity .3s}
+.uni-fig.verano::before{opacity:1}
+.uni-fig.verano .ucall:after,.uni-fig.verano .ucall:before{box-shadow:0 0 0 1.5px #F9CE35}
+.uni-fig::before{width:280px!important}
+.uni-fig img{position:relative}
+
+.uni-pair{display:grid;grid-template-columns:1fr 1fr;gap:40px;width:min(900px,100%)}
+.uni-one{margin:0;display:flex;flex-direction:column;align-items:center;gap:18px}
+.uni-one img{height:560px;width:auto;filter:drop-shadow(0 30px 30px rgba(120,80,0,.35))}
+.uni-one figcaption{text-align:left;width:100%;max-width:340px;color:var(--grafito);text-transform:none;letter-spacing:0;font-size:15px;font-weight:400;background:rgba(255,255,255,.3);border:1px solid rgba(255,255,255,.6);border-radius:18px;padding:18px 20px}
+.uni-one figcaption b{font-family:var(--display);font-weight:400;font-size:24px;display:block;margin-bottom:6px}
+.uni-one ul{margin:0;padding-left:18px;color:var(--texto-2)}
+@media (max-width:760px){.uni-pair{grid-template-columns:1fr}.uni-one img{height:440px}}
+
+.fry{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center;margin-top:60px}
+.fry-txt{display:flex;flex-direction:column;gap:12px}
+.fry-txt h3{font-family:var(--display);font-weight:400;font-size:clamp(26px,3vw,38px)}
+.fry-txt p{color:var(--texto-2);font-size:17px}
+.fry-list{margin:0;padding-left:20px;color:var(--texto-2);display:flex;flex-direction:column;gap:6px}
+.fry-list b{color:var(--grafito)}
+.fry-panel{background:linear-gradient(150deg,#302E29,#26241F);border-radius:28px;padding:24px;display:flex;flex-direction:column;gap:16px;box-shadow:0 30px 70px -30px rgba(0,0,0,.6)}
+.fry-screen{background:#11140F;border-radius:14px;padding:16px 18px;display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;font-family:ui-monospace,Menlo,monospace;color:#9BE37A;border:1px solid #3B3934}
+.fry-screen span{font-size:14px;letter-spacing:.1em}
+.fry-screen b{font-size:18px}
+.fry-bar{grid-column:1/-1;height:6px;background:#2A2F26;border-radius:6px;overflow:hidden;display:block}
+.fry-bar i{display:block;height:100%;width:0;background:#9BE37A;transition:width .09s linear}
+.fry-btns{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.fry-btns button{display:flex;flex-direction:column;align-items:center;gap:2px;border:0;border-radius:12px;padding:12px 6px;font:800 13px var(--body);background:#F9CE35;color:#302E29;cursor:pointer;box-shadow:0 4px 0 #B8901C}
+.fry-btns button:active,.fry-btns button.on{transform:translateY(3px);box-shadow:0 1px 0 #B8901C}
+.fry-btns button:focus-visible{outline:3px solid #F4E8C9;outline-offset:2px}
+.fry-svg{width:100%;height:auto}
+.fry-basket{transition:transform .5s ease}
+.fry-basket.down{transform:translateY(22px)}
+.fry-note{color:#B9B1A0;font-size:13px;text-align:center}
+@media (max-width:980px){.fry{grid-template-columns:1fr}}
+@media (prefers-reduced-motion: reduce){.fry-basket{transition:none}}
+.fry-btns small{font-size:11px;font-weight:700;opacity:.75}
+.crec-in{display:flex;flex-direction:column;align-items:center;gap:12px;width:fit-content;margin:0 auto 28px;padding:24px 40px;border-radius:var(--r);background:var(--grafito);color:#F9CE35;box-shadow:0 24px 50px -24px rgba(48,46,41,.6);text-align:center}
+.crec-in>span:first-child{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.crec-in input{width:170px !important;font:400 44px var(--display) !important;text-align:center !important;padding:10px 12px !important;border:3px solid #F9CE35 !important;background:#F9CE35 !important;color:var(--grafito) !important;border-radius:16px !important;animation:crecGlow 1.6s ease-in-out infinite}
+.crec-in small{font-size:13px;color:#D8CFAE}
+@keyframes crecGlow{0%,100%{box-shadow:0 0 0 0 rgba(249,206,53,.7)}50%{box-shadow:0 0 0 10px rgba(249,206,53,0)}}
+@media (prefers-reduced-motion: reduce){.crec-in input{animation:none}}
+.curva{margin:6px 0 18px;padding:18px 16px 12px;border-radius:20px;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.8)}
+.curva svg{width:100%;height:auto;display:block}
+.curva figcaption{text-transform:none;letter-spacing:0;font-weight:600;font-size:13px;color:var(--texto-2);text-align:center;margin-top:6px}
+
+.pb-lead{color:var(--texto-2);font-size:15px}
+.pb-sec{margin-top:18px}
+.pb-sec h3{font-family:var(--display);font-weight:400;font-size:22px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-bottom:2px solid var(--grafito)}
+.pb-sec h3 span{font-family:var(--body);font-weight:800;font-size:16px;font-variant-numeric:tabular-nums}
+.pb-sub{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#6B6559;margin:12px 0 2px}
+.pb-hd,.pb-r{display:grid;grid-template-columns:minmax(180px,1fr) 64px 64px 100px 110px 74px;gap:8px;align-items:center}
+.pb-hd{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#8E887B;padding:8px 0 4px}
+.pb-hd span:not(:first-child),.pb-r>*:not(:first-child){text-align:right;justify-self:end}
+.pb-r{padding:5px 0;border-bottom:1px solid var(--linea);font-size:14.5px}
+.pb-r input[type=number]{width:100%;text-align:right;font:700 14px var(--body);font-variant-numeric:tabular-nums;padding:6px 7px;border-radius:8px;border:1px solid rgba(48,46,41,.25);background:#FFE58A;color:var(--grafito)}
+.pb-r input[type=number]:focus{outline:2px solid var(--grafito);background:#FFF0B3}
+.pb-r b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.pb-r.def .pb-c,.pb-r.def b{text-decoration:line-through;color:#A39C8C}
+.pb-r.def input[type=number]{opacity:.45}
+.pb-chk{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;cursor:pointer}
+.pb-chk input{width:18px;height:18px;accent-color:#E0261C;cursor:pointer}
+.pb-foot{margin-top:24px;padding:20px 24px;border-radius:20px;background:var(--grafito);color:#F4E8C9;display:flex;flex-direction:column;gap:2px}
+.pb-foot .ln{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:15px}
+.pb-foot .ln b{font-variant-numeric:tabular-nums}
+.pb-foot .ln.off{opacity:.45}
+.pb-foot .ln.off b{text-decoration:line-through}
+.pb-foot .pb-chk{font-size:15px;font-weight:600}
+.pb-foot .pb-chk input{accent-color:#F9CE35}
+.pb-foot .tot{border:0;padding-top:14px;font-size:18px;color:#F9CE35}
+.pb-foot .tot b{font-family:var(--display);font-weight:400;font-size:34px}
+.pb-foot .ep{border:0;color:#D8CFAE}
+.pb-foot .dif{border:0;color:#B9B1A0;font-size:13px}
+.pb-reset{align-self:center;margin-top:10px;border:0;background:none;font:700 14px var(--body);color:var(--texto-2);text-decoration:underline;cursor:pointer}
+@media (max-width:760px){.pb-hd{display:none}.pb-r{grid-template-columns:1fr 54px 54px 84px;}.pb-r b{grid-column:2/4}.pb-r .pb-chk{grid-column:4}}
+.pres-btn,.pres-btn:hover,.pres-btn:focus,.pres-btn:visited{color:#302E29 !important}
+
+.mk-h{margin-top:22px;font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#6B6559}
+.mk-p{color:var(--texto-2);font-size:15.5px;max-width:75ch}
+.mk-phases{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;position:relative}
+.mk-ph{background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.85);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:8px;position:relative}
+.mk-ph:not(:last-child):after{content:"→";position:absolute;right:-13px;top:34px;font-weight:800;color:#302E29;z-index:2}
+.mk-ph h3{font-size:17px}
+.mk-ph p{font-size:14px;color:var(--texto-2);line-height:1.45}
+.mk-when{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#E0261C}
+.mk-chart{background:rgba(255,255,255,.55);border-radius:20px;padding:16px 20px;border:1px solid rgba(255,255,255,.8)}
+.mk-chart svg{width:100%;max-width:720px;height:auto;display:block}
+.mk-leg{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;font-weight:600;color:var(--texto-2);margin-top:6px;text-transform:none;letter-spacing:0}
+.mk-leg span{display:inline-flex;align-items:center;gap:6px}
+.mk-leg i{width:14px;height:14px;border-radius:4px;display:inline-block}
+.mk-week{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.mk-day{background:rgba(255,255,255,.6);border-radius:14px;padding:12px 10px;display:flex;flex-direction:column;gap:8px;min-height:110px;border:1px solid rgba(255,255,255,.85)}
+.mk-day b{font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.mk-chip{border-radius:10px;padding:8px;color:#fff;font-size:13px;font-weight:700;line-height:1.3;flex:1}
+.mk-day.off .mk-chip{background:#F9CE35;color:#302E29;border:1px dashed #302E29}
+.mk-light{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:12px}
+.mk-light>div{border-radius:18px;padding:18px 20px;display:flex;flex-direction:column;gap:6px;color:#fff}
+.mk-light p{font-size:14px;line-height:1.45;opacity:.92}
+.mk-light .g{background:#2E7D4F}.mk-light .y{background:#E8A317;color:#302E29}.mk-light .r{background:#E0261C}
+.mk-light .oicw{background:rgba(255,255,255,.18);width:48px;height:48px}.mk-light .oic{stroke:#fff;width:28px;height:28px}
+@media (max-width:900px){.mk-phases,.mk-light{grid-template-columns:1fr 1fr}.mk-ph:after{display:none}.mk-week{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:560px){.mk-phases,.mk-light{grid-template-columns:1fr}.mk-week{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+
+<div class="nav">
+  <nav class="nav-in" aria-label="Secciones">
+    <span class="logo"><img src="logo.svg" width="553" height="234" alt="Habla Chicharroni"></span>
+    <div class="links">
+      <a href="#concepto">Concepto</a>
+      <a href="#ventaja">Ventaja</a>
+      <a href="#cifras">Números</a>
+      <a href="#operacion">Operación</a>
+      <a href="#marca">Marca</a>
+      <a href="#branding">Branding</a>
+      <a href="#plan">Crecimiento</a>
+    </div>
+    <a class="cta" href="#cifras">Ver números</a>
+  </nav>
+</div>
+
+<header class="hero">
+  <div class="wrap hg">
+    <div>
+      <span class="pill"><span class="dot"></span>Comida rápida peruana · Lima</span>
+      <h1 class="hero-logo"><img src="logo.svg" width="553" height="234" alt="Habla Chicharroni"></h1>
+      <p class="lead">Chicharrón y papas fritas en un cono de cartón reciclado. Un local pequeño a la calle, dos trabajadores por turno y un personaje que hace reír. Insumos congelados que duran meses y casi cero merma. Pensado desde el primer día para vender en masa y ser una cadena.</p>
+      <div class="actions">
+        <button class="btn dark" type="button" data-open="mPlan" style="border:0;cursor:pointer;font:700 16px var(--body)">Ver el plan financiero →</button>
+        <a class="btn light" href="#concepto">Conocer el concepto</a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="strip">
+      <div><b class="num">3</b><small>Chicharrones: pollo, pescado y vegetariano</small></div>
+      <div><b class="num">12–18</b><small>Meses de vida útil congelado</small></div>
+      <div><b class="num">20–40 m²</b><small>Local a la calle en Miraflores o Barranco</small></div>
+      <div><b class="num">1 → 10</b><small>Locales propios antes de franquiciar</small></div>
+    </div>
+  </div>
+</header>
+
+<section id="concepto" style="padding-top:40px">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="label">01 · Concepto</div><h2>Un cono. Pocos productos. Cero complicaciones.</h2></div>
+      <p>Habla Chicharroni no es un restaurante. Es un mostrador a la calle que vende mucho, opera con poca gente y se replica igual en cualquier distrito de Lima. Popular, divertido y accesible.</p>
+    </div>
+    <div class="grid g3">
+      <div class="card"><div class="icon">01</div><h3>Carta corta</h3><p>Tres chicharrones, papas fritas, salsas y gaseosa. Pocos productos, siempre iguales.</p></div>
+      <div class="card"><div class="icon">02</div><h3>Cocina mínima</h3><p>Chicharrón, papas y salsas llegan listos de proveedores. En el local solo se fríe y se arma.</p></div>
+      <div class="card"><div class="icon">03</div><h3>Hecho para reproducirse</h3><p>Mismo equipo, mismas porciones, mismo sistema. El dueño no necesita estar en el local.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="producto">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="label">02 · Producto</div><h2>El cono kraft es la marca</h2></div>
+      <div style="display:flex;flex-direction:column;gap:14px"><p>Cartón reciclado con el logo impreso. Adentro: papas fritas, tiras de chicharrón dorado y un recipiente con salsas para echarlas al gusto.</p></div>
+    </div>
+    <div class="menu">
+      <div class="prod star"><div><h3>Cono de pollo</h3><p>El protagonista. Tiras de pollo, papas fritas y salsas.</p></div><div class="price num">S/ 15,90</div></div>
+      <div class="prod kraft"><div><h3>Cono de pescado</h3><p>Chicharrón de pescado con papas.</p></div><div class="price num">S/ 17,90</div></div>
+      <div class="prod kraft"><div><h3>Cono vegetariano</h3><p>Chicharrón vegetariano con papas.</p></div><div class="price num">S/ 14,90</div></div>
+      <div class="prod"><div><h3>Combo pollo + gaseosa</h3><p>La compra que más sube el ticket.</p></div><div class="price num">S/ 18,90</div></div>
+      <div class="prod"><div><h3>Gaseosa</h3><p>Marca comercial, botella personal.</p></div><div class="price num">S/ 4,00</div></div>
+    </div>
+  </div>
+</section>
+
+
+<section id="local" style="padding-top:40px">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="label">El local</div><h2>Así se ve Habla Chicharroni</h2></div>
+      <p>Un frente abierto a la calle, letrero iluminado, carta corta a la vista y mostrador de despacho rápido. Amarillo, grafito y madera clara.</p>
+    </div>
+    <figure class="shot">
+      <img src="local.webp" width="1600" height="901" alt="Fachada del local Habla Chicharroni: letrero iluminado con el personaje, carta de chicharrón de pollo, pescado y vegetariano, mostrador de madera y dos trabajadores con gorra amarilla.">
+    </figure>
+    <div class="shot-cta"><button class="open-carta shot-btn" type="button">Ver la carta →</button></div>
+  </div>
+</section>
+
+<section id="ventaja">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="label">03 · La ventaja</div><h2>Un producto que no se malogra</h2></div>
+      <p>El chicharrón y las papas llegan prefritos y congelados, y se fríen directo del congelador, sin descongelar. Aguantan meses guardados: se fríe solo lo que se vende, pedido por pedido. Por eso la merma es casi cero y el modelo se puede vender en masa.</p>
+    </div>
+    <div class="grid g4">
+      <div class="card"><span class="tag dato">Referencia</span><div class="big num">12 meses</div><p>Vida útil a −18 °C de pollo apanado prefrito congelado, según fichas técnicas de proveedores.</p><p class="src"><a href="https://file-server-proveedores.tata.com.uy/pdfs/12158-20240517122427-920772.pdf">Ficha técnica</a></p></div>
+      <div class="card"><span class="tag dato">Referencia</span><div class="big num">18 meses</div><p>Vida útil a −18 °C de papas prefritas congeladas McCain.</p><p class="src"><a href="https://file-server-proveedores.tata.com.uy/pdfs/1603-20240226111511-859955.pdf">Ficha técnica McCain</a></p></div>
+      <div class="card"><span class="tag dato">Referencia</span><div class="big num">4–6 min</div><p>Fritura de la papa directo del congelador. Sin cocinero y sin preparación previa.</p><p class="src"><a href="https://file-server-proveedores.tata.com.uy/pdfs/1603-20240226111511-859955.pdf">Ficha técnica McCain</a></p></div>
+      <div class="card"><span class="tag dato">Referencia</span><div class="big num">0</div><p>Descongelado previo: el fabricante indica freír el producto congelado.</p><p class="src"><a href="https://file-server-proveedores.tata.com.uy/pdfs/12158-20240517122427-920772.pdf">Ficha técnica</a></p></div>
+    </div>
+    <p class="src" style="margin-top:16px">Fichas de proveedores de referencia del mercado regional. Antes de abrir se piden las fichas técnicas de los proveedores peruanos elegidos.</p>
+
+    <div class="brow"><button class="btn dark mbtn" type="button" data-open="mVentaja">Por qué le conviene a un restaurante →</button></div>
+  </div>
+</section>
+
+<section id="cifras">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="label">04 · Números</div><h2>Todo el negocio en tres ventanas</h2></div>
+      <p>Los datos del mercado, la inversión y el plan financiero completo. En la inversión y el plan puedes cambiar cualquier número y todo se recalcula al instante.</p>
+    </div>
+    <div class="grid g3 doors">
+      <button class="door" type="button" data-open="mDatos"><span class="door-k">Mercado</span><b>Datos, competencia y ubicación</b><span class="door-v">6 datos con fuente</span><span class="door-go">Abrir →</span></button>
+      <button class="door" type="button" data-open="mInv"><span class="door-k">Inversión</span><b>Para abrir el piloto</b><span class="door-v num" data-bind="invTotal">S/ 50.000</span><span class="door-go">Abrir y editar →</span></button>
+      <button class="door dk" type="button" data-open="mPlan"><span class="door-k">Plan financiero</span><b>Pedidos al día para cubrir costos</b><span class="door-v num" data-bind="beDay">56</span><span class="door-go">Abrir y editar →</span></button>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+
+
+<section id="operacion">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="label">05 · Operación</div><h2>Dos personas, un sistema, cero papel</h2></div>
+      <p>Todo automatizado y digital. En el local no se prepara nada: todo se prepara fuera y al local solo llegan las porciones listas. Sin papel, con pago digital y cámaras para ver el local desde el teléfono.</p>
+    </div>
+
+    <div class="proc" id="proc">
+      <div class="proc-top">
+        <div class="proc-steps" role="tablist" aria-label="Etapas del proceso">
+          <button class="ps on" role="tab" aria-selected="true" data-i="0" id="ps0"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="22" width="34" height="22" rx="3"/><path d="M38 28h12l8 9v7H38z"/><circle cx="16" cy="47" r="5"/><circle cx="48" cy="47" r="5"/><path d="M12 30h14M12 36h10" class="ln"/></svg><span>Fuera</span></button>
+          <button class="ps" role="tab" aria-selected="false" data-i="1" id="ps1"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="6" width="40" height="52" rx="4"/><path d="M12 24h40" class="ln"/><path d="M32 32v18M24 36l16 10M40 36L24 46" class="ln"/></svg><span>Congelador</span></button>
+          <button class="ps" role="tab" aria-selected="false" data-i="2" id="ps2"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 30h48v20a6 6 0 0 1-6 6H14a6 6 0 0 1-6-6z"/><path d="M20 30V18h24v12M44 22h14" class="ln"/><circle class="bub b1" cx="22" cy="42" r="3"/><circle class="bub b2" cx="32" cy="46" r="2.5"/><circle class="bub b3" cx="42" cy="41" r="3"/></svg><span>Freidora</span></button>
+          <button class="ps" role="tab" aria-selected="false" data-i="3" id="ps3"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 22h36L32 60z" class="kr"/><path d="M20 22V6M26 22V9M38 22V8M44 22V11" class="ln"/><path d="M30 22c0-8 10-8 10 0" class="ln"/></svg><span>Cono</span></button>
+          <button class="ps" role="tab" aria-selected="false" data-i="4" id="ps4"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="18" y="4" width="28" height="56" rx="5"/><path d="M24 32l6 6 12-14" class="ln ok"/></svg><span>Cliente</span></button>
+          <div class="proc-line" aria-hidden="true"><i id="procFill"></i></div>
+        </div>
+        <button class="play" id="play" type="button"><span id="playIco">▶</span> <span id="playTxt">Ver el proceso</span></button>
+      </div>
+      <div class="proc-panel" role="tabpanel" aria-live="polite">
+        <div class="pp-n" id="ppN">01</div>
+        <div class="pp-body">
+          <div class="pp-when" id="ppWhen">Antes del pedido</div>
+          <h3 id="ppT">Todo se prepara fuera del local</h3>
+          <p id="ppD">El chicharrón y las papas se preparan, se porcionan y se congelan en otro lado. Al local llegan porciones listas.</p>
+        </div>
+        <div class="timer"><small>Tiempo del pedido</small><b class="num" id="ppClock">—</b></div>
+      </div>
+      <p class="src" style="margin-top:14px">Tiempos estimados, a medir en la apertura.</p>
+    </div>
+
+    <div class="fry">
+      <div class="fry-txt">
+        <div class="label" style="margin:0">El plus de la cadena</div>
+        <h3>Freidora inteligente: un botón por producto</h3>
+        <p>Las freidoras profesionales con computadora guardan el tiempo y la temperatura exactos de cada producto. Se aprieta "Pollo", "Pescado", "Vegetariano" o "Papas" y la freidora hace el resto: cuenta el tiempo, avisa con sonido y sube la canastilla sola cuando está listo.</p>
+        <ul class="fry-list">
+          <li><b>Siempre igual:</b> cada tanda se fríe con los mismos parámetros guardados, en cualquier local.</li>
+          <li><b>Se ajusta a la cantidad:</b> alarga o acorta el tiempo según cuánto producto entra.</li>
+          <li><b>Canastilla automática:</b> baja y sube sola; nada se pasa ni queda crudo.</li>
+          <li><b>Datos:</b> registra cada fritura y avisa cuándo filtrar el aceite.</li>
+        </ul>
+        <p class="src">Funciones descritas por fabricantes como <a href="https://www.manualsdir.com/manuals/100911/frymaster-8195916.html?page=3">Frymaster</a>, <a href="https://www.vulcanequipment.com/sites/default/files/webdam_asset/83514551.pdf">Vulcan</a> y <a href="https://tools.electroluxprofessional.com/Mirror/Doc/BR/BR_BR-9JE00116_2_5_4_6_EPR_brochure_XP%20Fryers%20HP_ES.pdf">Electrolux Professional</a>.</p>
+      </div>
+      <div class="fry-panel" aria-label="Simulación del panel de la freidora">
+        <div class="fry-screen"><span id="fryName">ELIGE PRODUCTO</span><b id="fryState">—</b><i class="fry-bar"><i id="fryFill"></i></i></div>
+        <div class="fry-btns">
+          <button type="button" data-p="POLLO" data-m="5">Pollo<small>≈ 5 min</small></button>
+          <button type="button" data-p="PESCADO" data-m="4">Pescado<small>≈ 4 min</small></button>
+          <button type="button" data-p="VEGETARIANO" data-m="3">Vegetariano<small>≈ 3 min</small></button>
+          <button type="button" data-p="PAPAS" data-m="3">Papas<small>≈ 3 min</small></button>
+        </div>
+        <svg viewBox="0 0 220 120" class="fry-svg" aria-hidden="true">
+          <rect x="10" y="62" width="200" height="50" rx="8" fill="#3B3934"/>
+          <rect x="22" y="70" width="176" height="24" rx="4" fill="#E0A12A" opacity=".85"/>
+          <g id="fryBasket" class="fry-basket"><rect x="60" y="46" width="100" height="34" rx="4" fill="none" stroke="#D8CFAE" stroke-width="3"/><path d="M60 56h100M60 66h100M85 46v34M110 46v34M135 46v34" stroke="#D8CFAE" stroke-width="1.5"/><path d="M110 46V18" stroke="#D8CFAE" stroke-width="3"/></g>
+        </svg>
+        <p class="fry-note">Toca un producto para ver cómo funciona. Tiempos aproximados de referencia; los exactos salen de la ficha técnica de cada proveedor.</p>
+      </div>
+    </div>
+    <div class="uni">
+      <div class="uni-head"><div class="label" style="margin:0">El equipo</div><h3>Uniforme de marca</h3><p>El mismo en cada local: el equipo también es parte de la marca.</p></div>
+      <div class="uni-pair">
+        <figure class="uni-one">
+          <img src="uniforme.webp" width="488" height="1200" alt="Trabajadora con el uniforme clásico de Habla Chicharroni.">
+          <figcaption><b>Clásico</b>
+            <ul><li>Gorra amarilla con logo</li><li>Polo negro con ribete amarillo</li><li>Mandil negro con Chicharroni y el logo</li><li>Lazo y bolsillo amarillos</li><li>Pantalón negro</li><li>Zapatos negros antideslizantes</li></ul>
+          </figcaption>
+        </figure>
+        <figure class="uni-one">
+          <img src="uniforme_verano.webp" width="487" height="1200" alt="Trabajadora con el uniforme de verano: polo amarillo, mandil negro y pantalón gris.">
+          <figcaption><b>Verano</b>
+            <ul><li>Gorra amarilla con logo</li><li>Polo amarillo con cuello y ribete negros</li><li>Mandil negro con Chicharroni y el logo</li><li>Lazo negro y bolsillo con borde amarillo</li><li>Pantalón gris, liviano y fresco</li><li>Zapatos negros antideslizantes</li></ul>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="brow"><button class="btn dark mbtn" type="button" data-open="mOper">Ver la operación en detalle →</button></div>
+  </div>
+</section>
+
+<section id="marca">
+  <div class="wrap brand">
+    <div>
+      <div class="label">06 · Marca y marketing</div>
+      <h2>Una marca que se cuenta como una película</h2>
+      <p style="font-size:19px;color:var(--texto-2);margin-top:22px">Chicharroni es peruano, de bigote y risa enorme, dibujado con lenguaje de manga: contornos gruesos, colores intensos, expresiones exageradas. Funciona igual en un sticker, una fachada o un polo.</p>
+      <div class="teaser">
+        <img src="lucho.webp" width="489" height="1300" alt="Lucho, el protagonista de la serie." class="teaser-img">
+        <div class="teaser-txt">
+          <div class="label" style="margin:0">Marketing</div>
+          <p class="serie-tema">El apodo que era burla se convierte en orgullo.</p>
+          <p><b>La serie:</b> será la historia de Chicharroni.</p>
+          <p>Lucho está sin trabajo y es la burla de todos. Fracasa en cada negocio que intenta, hasta que al final hace lo de Chicharroni. Doce episodios de 2 minutos para TikTok, Instagram, Facebook y YouTube Shorts; el último se estrena con la apertura del local real.</p>
+          <div class="brow" style="justify-content:flex-start;margin-top:8px"><button class="btn dark mbtn" type="button" data-open="mMkt">Plan de marketing →</button><button class="btn light mbtn pres-btn" type="button" data-open="mSerie">Ver la serie completa →</button><button class="btn light mbtn pres-btn" type="button" data-open="presModal">Ver presupuesto de la serie →</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="branding">
+  <div class="wrap">
+    
+    <div class="head">
+      <div><div class="label">07 · Branding</div><h2>La marca en todas partes</h2></div>
+      <p>Un mismo sistema gráfico para el local, el quiosco, los empaques y las redes: logo, isotipo, cinco colores y dos tipografías.</p>
+    </div>
+
+    <h3 class="bh">Logo y versiones</h3>
+    <div class="grid g4 bl">
+      <div class="sw" style="background:#F9CE35"><img src="logo.svg" alt="Logo principal sobre amarillo"><span>Principal</span></div>
+      <div class="sw" style="background:#302E29;color:#F4E8C9"><img src="logo_neg.svg" alt="Logo en negativo sobre grafito"><span>Negativo</span></div>
+      <div class="sw" style="background:#F4E8C9"><img src="logo_mono.svg" alt="Logo monocromo grafito"><span>Monocromo</span></div>
+      <div class="sw" style="background:#F9CE35"><img src="isotipo.png" alt="Isotipo: cara de Chicharroni" style="width:auto;height:62%"><span>Isotipo</span></div>
+    </div>
+
+    <h3 class="bh">Colores</h3>
+    <div class="pal">
+      <div style="background:#F9CE35"><b>Amarillo</b><span>#F9CE35</span><small>Marca, fondos, fachada</small></div>
+      <div style="background:#302E29;color:#F4E8C9"><b>Grafito</b><span>#302E29</span><small>Textos, contraste</small></div>
+      <div style="background:#F4E8C9"><b>Crema</b><span>#F4E8C9</span><small>Fondos claros</small></div>
+      <div style="background:#E0261C;color:#fff"><b>Rojo</b><span>#E0261C</span><small>Solo logo y acentos</small></div>
+      <div style="background:#C9A47A"><b>Kraft</b><span>#C9A47A</span><small>Empaques</small></div>
+    </div>
+
+    <h3 class="bh">Tipografías</h3>
+    <div class="grid g3">
+      <div class="card"><div style="font-family:var(--display);font-size:40px;line-height:1">Aa Bb 123</div><h3>Bowlby One</h3><p>Titulares, precios y cifras grandes.</p></div>
+      <div class="card"><div style="font-family:var(--body);font-weight:800;font-size:40px;line-height:1">Aa Bb 123</div><h3>Manrope</h3><p>Textos, tablas y datos.</p></div>
+      <div class="card"><div style="font-family:'Instrument Sans',Arial,sans-serif;font-weight:600;font-size:40px;line-height:1">Aa Bb 123</div><h3>Instrument Sans</h3><p>Carta digital y señalética.</p></div>
+    </div>
+
+    <h3 class="bh">Empaques</h3>
+    <div class="grid pk" style="grid-template-columns:repeat(5,1fr)">
+      <figure><svg viewBox="0 0 200 260" class="art" aria-hidden="true">
+  <g stroke="#302E29" stroke-width="2.5" stroke-linejoin="round">
+    <rect x="52" y="30" width="13" height="70" rx="3" fill="#F7C948" transform="rotate(-10 58 65)"/>
+    <rect x="72" y="18" width="13" height="80" rx="3" fill="#F7C948" transform="rotate(-4 78 58)"/>
+    <rect x="118" y="22" width="13" height="78" rx="3" fill="#F7C948" transform="rotate(6 124 60)"/>
+    <path d="M88 40c8-10 22-6 24 4s-4 18 2 28-10 22-20 16-14-12-8-22-6-16 2-26z" fill="#D99436"/>
+    <path d="M100 52c10-6 22 2 20 12s-10 10-6 20-12 16-18 8 2-14-4-22 0-14 8-18z" fill="#E3A84A"/>
+    <path d="M62 62c8-6 20-2 20 8s-8 12-4 20-14 12-18 4 4-10-2-16 0-12 4-16z" fill="#E3A84A"/>
+    <ellipse cx="148" cy="80" rx="22" ry="9" fill="#F08A1C"/>
+    <path d="M126 80v10c0 6 44 6 44 0V80" fill="#FFF6D6"/>
+    <path d="M28 92h144L100 252z" fill="#C9A47A"/>
+    <path d="M28 92h144" stroke-width="4"/>
+  </g>
+  <image href="logo.svg" x="52" y="112" width="96" height="41"/>
+</svg><figcaption>Cono kraft</figcaption></figure>
+      <figure><svg viewBox="0 0 200 250" class="art" aria-hidden="true">
+  <g stroke="#302E29" stroke-width="2.5" stroke-linejoin="round">
+    <rect x="44" y="34" width="12" height="66" rx="3" fill="#F7C948" transform="rotate(-10 50 67)"/>
+    <rect x="62" y="24" width="12" height="74" rx="3" fill="#F7C948" transform="rotate(-4 68 61)"/>
+    <path d="M74 48c8-10 22-6 24 4s-4 18 2 28-10 20-20 14-12-12-6-22-6-16 0-24z" fill="#D99436"/>
+    <path d="M52 62c8-6 20-2 20 8s-8 12-4 20-14 10-18 2 4-10-2-16 0-10 4-14z" fill="#E3A84A"/>
+    <path d="M114 74l5 34c1 7 42 7 44 0l5-34z" fill="#FFF6D6"/>
+    <ellipse cx="141" cy="74" rx="27" ry="9" fill="#F9CE35"/>
+    <ellipse cx="141" cy="74" rx="21" ry="6" fill="#F08A1C"/>
+    <path d="M24 96h152L100 246z" fill="#C9A47A"/>
+    <path d="M24 96h152" stroke-width="4"/>
+    <path d="M110 96c4 14 58 14 62 0" fill="none" stroke-width="2"/>
+  </g>
+  <circle cx="141" cy="86" r="40" fill="none" stroke="#302E29" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <image href="logo.svg" x="58" y="118" width="84" height="36"/>
+</svg><figcaption>Recipiente de salsa integrado al cono</figcaption></figure>
+      <figure><svg viewBox="0 0 200 240" class="art" aria-hidden="true">
+  <g stroke="#302E29" stroke-width="2.5" stroke-linejoin="round" fill="none">
+    <path d="M70 60c0-34 60-34 60 0" stroke-width="6"/>
+  </g>
+  <g stroke="#302E29" stroke-width="2.5" stroke-linejoin="round">
+    <path d="M36 56h128l10 170H26z" fill="#C9A47A"/>
+    <path d="M26 190h148l2 36H26z" fill="#302E29"/>
+  </g>
+  <image href="logo.svg" x="45" y="96" width="110" height="47"/>
+  <text x="100" y="213" text-anchor="middle" font-family="Manrope, Arial, sans-serif" font-weight="800" font-size="11" fill="#F9CE35" letter-spacing="2">RECIÉN FRITO</text>
+</svg><figcaption>Bolsa de delivery</figcaption></figure>
+      <figure><svg viewBox="0 0 200 200" class="art" aria-hidden="true">
+  <rect x="20" y="20" width="160" height="160" fill="#FFFBF0" stroke="#302E29" stroke-width="2.5"/>
+  <path d="M20 180L180 20" stroke="#E7DCC4" stroke-width="1.5"/>
+  <image href="logo_mono.svg" x="56" y="120" width="88" height="37"/>
+  <circle cx="160" cy="40" r="8" fill="#F9CE35"/>
+</svg><figcaption>Servilleta</figcaption></figure>
+      <figure><svg viewBox="45 15 110 190" class="art" aria-hidden="true">
+  <g transform="rotate(-28 100 110)" stroke="#8A6A45" stroke-width="2" stroke-linejoin="round">
+    <path d="M86 20h28v46c0 10-6 16-9 20v100c0 6-10 6-10 0V86c-3-4-9-10-9-20z" fill="#D9B88C"/>
+    <path d="M93 20v34M100 20v34M107 20v34" stroke="#FAF5EA" stroke-width="3"/>
+    <path d="M95 120h10M95 150h10" stroke="#C9A47A" stroke-width="1.5"/>
+  </g>
+  <g transform="rotate(-28 100 110)"><text x="100" y="138" text-anchor="middle" font-family="Bowlby One, Arial Black, sans-serif" font-size="8" fill="#6B4E2E" transform="rotate(-90 100 138)">HABLA CHICHARRONI</text></g>
+</svg><figcaption>Tenedor de madera</figcaption></figure>
+    </div>
+
+    <h3 class="bh">Imán y código QR</h3>
+    <div class="soc">
+      <figure class="pk1"><svg viewBox="0 0 200 200" class="art" aria-hidden="true">
+  <defs><path id="ring" d="M26,100 a74,74 0 0,1 148,0"/><path id="ringB" d="M16,100 a84,84 0 0,0 168,0"/><clipPath id="isoClip"><circle cx="100" cy="100" r="58"/></clipPath></defs>
+  <circle cx="104" cy="106" r="94" fill="#1E1C18" opacity=".35"/><circle cx="102" cy="103" r="94" fill="#1E1C18"/><circle cx="100" cy="100" r="94" fill="#302E29"/>
+  <circle cx="100" cy="100" r="62" fill="#F9CE35"/>
+  <image href="isotipo.png" x="42" y="42" width="116" height="116" clip-path="url(#isoClip)"/>
+  <text font-family="Manrope, Arial, sans-serif" font-weight="800" font-size="15" letter-spacing="3" fill="#F9CE35"><textPath href="#ring" startOffset="50%" text-anchor="middle">HABLA CHICHARRONI</textPath></text><text font-family="Manrope, Arial, sans-serif" font-weight="800" font-size="14" letter-spacing="1.5" fill="#F9CE35"><textPath href="#ringB" startOffset="50%" text-anchor="middle">PIDE AL 999 000 000</textPath></text>
+</svg><figcaption>Imán para la refrigeradora</figcaption></figure>
+      <figure class="pk1"><div class="qrcard"><img src="logo_neg.svg" alt="" class="qr-logo"><div class="qrbox"><svg viewBox="0 0 33 33" class="qrsvg" aria-hidden="true" shape-rendering="crispEdges"><g fill="#302E29"><rect x="0" y="0" width="1.02" height="1.02"/><rect x="1" y="0" width="1.02" height="1.02"/><rect x="2" y="0" width="1.02" height="1.02"/><rect x="3" y="0" width="1.02" height="1.02"/><rect x="4" y="0" width="1.02" height="1.02"/><rect x="5" y="0" width="1.02" height="1.02"/><rect x="6" y="0" width="1.02" height="1.02"/><rect x="9" y="0" width="1.02" height="1.02"/><rect x="14" y="0" width="1.02" height="1.02"/><rect x="18" y="0" width="1.02" height="1.02"/><rect x="19" y="0" width="1.02" height="1.02"/><rect x="22" y="0" width="1.02" height="1.02"/><rect x="23" y="0" width="1.02" height="1.02"/><rect x="26" y="0" width="1.02" height="1.02"/><rect x="27" y="0" width="1.02" height="1.02"/><rect x="28" y="0" width="1.02" height="1.02"/><rect x="29" y="0" width="1.02" height="1.02"/><rect x="30" y="0" width="1.02" height="1.02"/><rect x="31" y="0" width="1.02" height="1.02"/><rect x="32" y="0" width="1.02" height="1.02"/><rect x="0" y="1" width="1.02" height="1.02"/><rect x="6" y="1" width="1.02" height="1.02"/><rect x="9" y="1" width="1.02" height="1.02"/><rect x="12" y="1" width="1.02" height="1.02"/><rect x="15" y="1" width="1.02" height="1.02"/><rect x="16" y="1" width="1.02" height="1.02"/><rect x="17" y="1" width="1.02" height="1.02"/><rect x="21" y="1" width="1.02" height="1.02"/><rect x="22" y="1" width="1.02" height="1.02"/><rect x="23" y="1" width="1.02" height="1.02"/><rect x="26" y="1" width="1.02" height="1.02"/><rect x="32" y="1" width="1.02" height="1.02"/><rect x="0" y="2" width="1.02" height="1.02"/><rect x="2" y="2" width="1.02" height="1.02"/><rect x="3" y="2" width="1.02" height="1.02"/><rect x="4" y="2" width="1.02" height="1.02"/><rect x="6" y="2" width="1.02" height="1.02"/><rect x="11" y="2" width="1.02" height="1.02"/><rect x="14" y="2" width="1.02" height="1.02"/><rect x="15" y="2" width="1.02" height="1.02"/><rect x="16" y="2" width="1.02" height="1.02"/><rect x="17" y="2" width="1.02" height="1.02"/><rect x="20" y="2" width="1.02" height="1.02"/><rect x="23" y="2" width="1.02" height="1.02"/><rect x="26" y="2" width="1.02" height="1.02"/><rect x="28" y="2" width="1.02" height="1.02"/><rect x="29" y="2" width="1.02" height="1.02"/><rect x="30" y="2" width="1.02" height="1.02"/><rect x="32" y="2" width="1.02" height="1.02"/><rect x="0" y="3" width="1.02" height="1.02"/><rect x="2" y="3" width="1.02" height="1.02"/><rect x="3" y="3" width="1.02" height="1.02"/><rect x="4" y="3" width="1.02" height="1.02"/><rect x="6" y="3" width="1.02" height="1.02"/><rect x="10" y="3" width="1.02" height="1.02"/><rect x="12" y="3" width="1.02" height="1.02"/><rect x="13" y="3" width="1.02" height="1.02"/><rect x="17" y="3" width="1.02" height="1.02"/><rect x="19" y="3" width="1.02" height="1.02"/><rect x="23" y="3" width="1.02" height="1.02"/><rect x="24" y="3" width="1.02" height="1.02"/><rect x="26" y="3" width="1.02" height="1.02"/><rect x="28" y="3" width="1.02" height="1.02"/><rect x="29" y="3" width="1.02" height="1.02"/><rect x="30" y="3" width="1.02" height="1.02"/><rect x="32" y="3" width="1.02" height="1.02"/><rect x="0" y="4" width="1.02" height="1.02"/><rect x="2" y="4" width="1.02" height="1.02"/><rect x="3" y="4" width="1.02" height="1.02"/><rect x="4" y="4" width="1.02" height="1.02"/><rect x="6" y="4" width="1.02" height="1.02"/><rect x="10" y="4" width="1.02" height="1.02"/><rect x="12" y="4" width="1.02" height="1.02"/><rect x="13" y="4" width="1.02" height="1.02"/><rect x="16" y="4" width="1.02" height="1.02"/><rect x="17" y="4" width="1.02" height="1.02"/><rect x="19" y="4" width="1.02" height="1.02"/><rect x="22" y="4" width="1.02" height="1.02"/><rect x="23" y="4" width="1.02" height="1.02"/><rect x="26" y="4" width="1.02" height="1.02"/><rect x="28" y="4" width="1.02" height="1.02"/><rect x="29" y="4" width="1.02" height="1.02"/><rect x="30" y="4" width="1.02" height="1.02"/><rect x="32" y="4" width="1.02" height="1.02"/><rect x="0" y="5" width="1.02" height="1.02"/><rect x="6" y="5" width="1.02" height="1.02"/><rect x="8" y="5" width="1.02" height="1.02"/><rect x="10" y="5" width="1.02" height="1.02"/><rect x="11" y="5" width="1.02" height="1.02"/><rect x="20" y="5" width="1.02" height="1.02"/><rect x="21" y="5" width="1.02" height="1.02"/><rect x="22" y="5" width="1.02" height="1.02"/><rect x="26" y="5" width="1.02" height="1.02"/><rect x="32" y="5" width="1.02" height="1.02"/><rect x="0" y="6" width="1.02" height="1.02"/><rect x="1" y="6" width="1.02" height="1.02"/><rect x="2" y="6" width="1.02" height="1.02"/><rect x="3" y="6" width="1.02" height="1.02"/><rect x="4" y="6" width="1.02" height="1.02"/><rect x="5" y="6" width="1.02" height="1.02"/><rect x="6" y="6" width="1.02" height="1.02"/><rect x="8" y="6" width="1.02" height="1.02"/><rect x="10" y="6" width="1.02" height="1.02"/><rect x="12" y="6" width="1.02" height="1.02"/><rect x="14" y="6" width="1.02" height="1.02"/><rect x="16" y="6" width="1.02" height="1.02"/><rect x="18" y="6" width="1.02" height="1.02"/><rect x="20" y="6" width="1.02" height="1.02"/><rect x="22" y="6" width="1.02" height="1.02"/><rect x="24" y="6" width="1.02" height="1.02"/><rect x="26" y="6" width="1.02" height="1.02"/><rect x="27" y="6" width="1.02" height="1.02"/><rect x="28" y="6" width="1.02" height="1.02"/><rect x="29" y="6" width="1.02" height="1.02"/><rect x="30" y="6" width="1.02" height="1.02"/><rect x="31" y="6" width="1.02" height="1.02"/><rect x="32" y="6" width="1.02" height="1.02"/><rect x="10" y="7" width="1.02" height="1.02"/><rect x="11" y="7" width="1.02" height="1.02"/><rect x="12" y="7" width="1.02" height="1.02"/><rect x="14" y="7" width="1.02" height="1.02"/><rect x="17" y="7" width="1.02" height="1.02"/><rect x="18" y="7" width="1.02" height="1.02"/><rect x="19" y="7" width="1.02" height="1.02"/><rect x="20" y="7" width="1.02" height="1.02"/><rect x="21" y="7" width="1.02" height="1.02"/><rect x="23" y="7" width="1.02" height="1.02"/><rect x="24" y="7" width="1.02" height="1.02"/><rect x="0" y="8" width="1.02" height="1.02"/><rect x="3" y="8" width="1.02" height="1.02"/><rect x="5" y="8" width="1.02" height="1.02"/><rect x="6" y="8" width="1.02" height="1.02"/><rect x="8" y="8" width="1.02" height="1.02"/><rect x="11" y="8" width="1.02" height="1.02"/><rect x="13" y="8" width="1.02" height="1.02"/><rect x="14" y="8" width="1.02" height="1.02"/><rect x="15" y="8" width="1.02" height="1.02"/><rect x="19" y="8" width="1.02" height="1.02"/><rect x="20" y="8" width="1.02" height="1.02"/><rect x="21" y="8" width="1.02" height="1.02"/><rect x="22" y="8" width="1.02" height="1.02"/><rect x="24" y="8" width="1.02" height="1.02"/><rect x="25" y="8" width="1.02" height="1.02"/><rect x="27" y="8" width="1.02" height="1.02"/><rect x="0" y="9" width="1.02" height="1.02"/><rect x="1" y="9" width="1.02" height="1.02"/><rect x="2" y="9" width="1.02" height="1.02"/><rect x="3" y="9" width="1.02" height="1.02"/><rect x="5" y="9" width="1.02" height="1.02"/><rect x="10" y="9" width="1.02" height="1.02"/><rect x="11" y="9" width="1.02" height="1.02"/><rect x="15" y="9" width="1.02" height="1.02"/><rect x="16" y="9" width="1.02" height="1.02"/><rect x="20" y="9" width="1.02" height="1.02"/><rect x="21" y="9" width="1.02" height="1.02"/><rect x="24" y="9" width="1.02" height="1.02"/><rect x="25" y="9" width="1.02" height="1.02"/><rect x="26" y="9" width="1.02" height="1.02"/><rect x="27" y="9" width="1.02" height="1.02"/><rect x="31" y="9" width="1.02" height="1.02"/><rect x="32" y="9" width="1.02" height="1.02"/><rect x="0" y="10" width="1.02" height="1.02"/><rect x="2" y="10" width="1.02" height="1.02"/><rect x="3" y="10" width="1.02" height="1.02"/><rect x="4" y="10" width="1.02" height="1.02"/><rect x="6" y="10" width="1.02" height="1.02"/><rect x="8" y="10" width="1.02" height="1.02"/><rect x="12" y="10" width="1.02" height="1.02"/><rect x="16" y="10" width="1.02" height="1.02"/><rect x="17" y="10" width="1.02" height="1.02"/><rect x="19" y="10" width="1.02" height="1.02"/><rect x="20" y="10" width="1.02" height="1.02"/><rect x="21" y="10" width="1.02" height="1.02"/><rect x="22" y="10" width="1.02" height="1.02"/><rect x="25" y="10" width="1.02" height="1.02"/><rect x="27" y="10" width="1.02" height="1.02"/><rect x="28" y="10" width="1.02" height="1.02"/><rect x="30" y="10" width="1.02" height="1.02"/><rect x="32" y="10" width="1.02" height="1.02"/><rect x="1" y="11" width="1.02" height="1.02"/><rect x="4" y="11" width="1.02" height="1.02"/><rect x="5" y="11" width="1.02" height="1.02"/><rect x="7" y="11" width="1.02" height="1.02"/><rect x="9" y="11" width="1.02" height="1.02"/><rect x="10" y="11" width="1.02" height="1.02"/><rect x="11" y="11" width="1.02" height="1.02"/><rect x="14" y="11" width="1.02" height="1.02"/><rect x="17" y="11" width="1.02" height="1.02"/><rect x="20" y="11" width="1.02" height="1.02"/><rect x="21" y="11" width="1.02" height="1.02"/><rect x="22" y="11" width="1.02" height="1.02"/><rect x="24" y="11" width="1.02" height="1.02"/><rect x="25" y="11" width="1.02" height="1.02"/><rect x="26" y="11" width="1.02" height="1.02"/><rect x="28" y="11" width="1.02" height="1.02"/><rect x="29" y="11" width="1.02" height="1.02"/><rect x="31" y="11" width="1.02" height="1.02"/><rect x="0" y="12" width="1.02" height="1.02"/><rect x="5" y="12" width="1.02" height="1.02"/><rect x="6" y="12" width="1.02" height="1.02"/><rect x="8" y="12" width="1.02" height="1.02"/><rect x="10" y="12" width="1.02" height="1.02"/><rect x="11" y="12" width="1.02" height="1.02"/><rect x="15" y="12" width="1.02" height="1.02"/><rect x="21" y="12" width="1.02" height="1.02"/><rect x="24" y="12" width="1.02" height="1.02"/><rect x="25" y="12" width="1.02" height="1.02"/><rect x="26" y="12" width="1.02" height="1.02"/><rect x="29" y="12" width="1.02" height="1.02"/><rect x="31" y="12" width="1.02" height="1.02"/><rect x="2" y="13" width="1.02" height="1.02"/><rect x="3" y="13" width="1.02" height="1.02"/><rect x="4" y="13" width="1.02" height="1.02"/><rect x="5" y="13" width="1.02" height="1.02"/><rect x="7" y="13" width="1.02" height="1.02"/><rect x="11" y="13" width="1.02" height="1.02"/><rect x="12" y="13" width="1.02" height="1.02"/><rect x="13" y="13" width="1.02" height="1.02"/><rect x="15" y="13" width="1.02" height="1.02"/><rect x="16" y="13" width="1.02" height="1.02"/><rect x="17" y="13" width="1.02" height="1.02"/><rect x="23" y="13" width="1.02" height="1.02"/><rect x="24" y="13" width="1.02" height="1.02"/><rect x="25" y="13" width="1.02" height="1.02"/><rect x="28" y="13" width="1.02" height="1.02"/><rect x="29" y="13" width="1.02" height="1.02"/><rect x="30" y="13" width="1.02" height="1.02"/><rect x="31" y="13" width="1.02" height="1.02"/><rect x="32" y="13" width="1.02" height="1.02"/><rect x="1" y="14" width="1.02" height="1.02"/><rect x="6" y="14" width="1.02" height="1.02"/><rect x="7" y="14" width="1.02" height="1.02"/><rect x="13" y="14" width="1.02" height="1.02"/><rect x="14" y="14" width="1.02" height="1.02"/><rect x="20" y="14" width="1.02" height="1.02"/><rect x="21" y="14" width="1.02" height="1.02"/><rect x="23" y="14" width="1.02" height="1.02"/><rect x="25" y="14" width="1.02" height="1.02"/><rect x="26" y="14" width="1.02" height="1.02"/><rect x="27" y="14" width="1.02" height="1.02"/><rect x="28" y="14" width="1.02" height="1.02"/><rect x="29" y="14" width="1.02" height="1.02"/><rect x="30" y="14" width="1.02" height="1.02"/><rect x="31" y="14" width="1.02" height="1.02"/><rect x="2" y="15" width="1.02" height="1.02"/><rect x="3" y="15" width="1.02" height="1.02"/><rect x="7" y="15" width="1.02" height="1.02"/><rect x="8" y="15" width="1.02" height="1.02"/><rect x="9" y="15" width="1.02" height="1.02"/><rect x="11" y="15" width="1.02" height="1.02"/><rect x="12" y="15" width="1.02" height="1.02"/><rect x="15" y="15" width="1.02" height="1.02"/><rect x="17" y="15" width="1.02" height="1.02"/><rect x="19" y="15" width="1.02" height="1.02"/><rect x="21" y="15" width="1.02" height="1.02"/><rect x="23" y="15" width="1.02" height="1.02"/><rect x="26" y="15" width="1.02" height="1.02"/><rect x="27" y="15" width="1.02" height="1.02"/><rect x="31" y="15" width="1.02" height="1.02"/><rect x="0" y="16" width="1.02" height="1.02"/><rect x="6" y="16" width="1.02" height="1.02"/><rect x="11" y="16" width="1.02" height="1.02"/><rect x="13" y="16" width="1.02" height="1.02"/><rect x="14" y="16" width="1.02" height="1.02"/><rect x="17" y="16" width="1.02" height="1.02"/><rect x="19" y="16" width="1.02" height="1.02"/><rect x="21" y="16" width="1.02" height="1.02"/><rect x="22" y="16" width="1.02" height="1.02"/><rect x="26" y="16" width="1.02" height="1.02"/><rect x="28" y="16" width="1.02" height="1.02"/><rect x="29" y="16" width="1.02" height="1.02"/><rect x="30" y="16" width="1.02" height="1.02"/><rect x="31" y="16" width="1.02" height="1.02"/><rect x="3" y="17" width="1.02" height="1.02"/><rect x="8" y="17" width="1.02" height="1.02"/><rect x="9" y="17" width="1.02" height="1.02"/><rect x="13" y="17" width="1.02" height="1.02"/><rect x="15" y="17" width="1.02" height="1.02"/><rect x="16" y="17" width="1.02" height="1.02"/><rect x="21" y="17" width="1.02" height="1.02"/><rect x="23" y="17" width="1.02" height="1.02"/><rect x="24" y="17" width="1.02" height="1.02"/><rect x="25" y="17" width="1.02" height="1.02"/><rect x="27" y="17" width="1.02" height="1.02"/><rect x="29" y="17" width="1.02" height="1.02"/><rect x="31" y="17" width="1.02" height="1.02"/><rect x="32" y="17" width="1.02" height="1.02"/><rect x="1" y="18" width="1.02" height="1.02"/><rect x="4" y="18" width="1.02" height="1.02"/><rect x="6" y="18" width="1.02" height="1.02"/><rect x="7" y="18" width="1.02" height="1.02"/><rect x="11" y="18" width="1.02" height="1.02"/><rect x="12" y="18" width="1.02" height="1.02"/><rect x="13" y="18" width="1.02" height="1.02"/><rect x="18" y="18" width="1.02" height="1.02"/><rect x="26" y="18" width="1.02" height="1.02"/><rect x="30" y="18" width="1.02" height="1.02"/><rect x="31" y="18" width="1.02" height="1.02"/><rect x="32" y="18" width="1.02" height="1.02"/><rect x="0" y="19" width="1.02" height="1.02"/><rect x="1" y="19" width="1.02" height="1.02"/><rect x="4" y="19" width="1.02" height="1.02"/><rect x="5" y="19" width="1.02" height="1.02"/><rect x="9" y="19" width="1.02" height="1.02"/><rect x="11" y="19" width="1.02" height="1.02"/><rect x="17" y="19" width="1.02" height="1.02"/><rect x="18" y="19" width="1.02" height="1.02"/><rect x="21" y="19" width="1.02" height="1.02"/><rect x="23" y="19" width="1.02" height="1.02"/><rect x="27" y="19" width="1.02" height="1.02"/><rect x="0" y="20" width="1.02" height="1.02"/><rect x="1" y="20" width="1.02" height="1.02"/><rect x="3" y="20" width="1.02" height="1.02"/><rect x="5" y="20" width="1.02" height="1.02"/><rect x="6" y="20" width="1.02" height="1.02"/><rect x="9" y="20" width="1.02" height="1.02"/><rect x="10" y="20" width="1.02" height="1.02"/><rect x="11" y="20" width="1.02" height="1.02"/><rect x="12" y="20" width="1.02" height="1.02"/><rect x="14" y="20" width="1.02" height="1.02"/><rect x="15" y="20" width="1.02" height="1.02"/><rect x="16" y="20" width="1.02" height="1.02"/><rect x="17" y="20" width="1.02" height="1.02"/><rect x="18" y="20" width="1.02" height="1.02"/><rect x="21" y="20" width="1.02" height="1.02"/><rect x="23" y="20" width="1.02" height="1.02"/><rect x="24" y="20" width="1.02" height="1.02"/><rect x="25" y="20" width="1.02" height="1.02"/><rect x="28" y="20" width="1.02" height="1.02"/><rect x="31" y="20" width="1.02" height="1.02"/><rect x="2" y="21" width="1.02" height="1.02"/><rect x="5" y="21" width="1.02" height="1.02"/><rect x="9" y="21" width="1.02" height="1.02"/><rect x="10" y="21" width="1.02" height="1.02"/><rect x="12" y="21" width="1.02" height="1.02"/><rect x="14" y="21" width="1.02" height="1.02"/><rect x="15" y="21" width="1.02" height="1.02"/><rect x="16" y="21" width="1.02" height="1.02"/><rect x="17" y="21" width="1.02" height="1.02"/><rect x="18" y="21" width="1.02" height="1.02"/><rect x="19" y="21" width="1.02" height="1.02"/><rect x="20" y="21" width="1.02" height="1.02"/><rect x="21" y="21" width="1.02" height="1.02"/><rect x="22" y="21" width="1.02" height="1.02"/><rect x="23" y="21" width="1.02" height="1.02"/><rect x="24" y="21" width="1.02" height="1.02"/><rect x="29" y="21" width="1.02" height="1.02"/><rect x="31" y="21" width="1.02" height="1.02"/><rect x="32" y="21" width="1.02" height="1.02"/><rect x="0" y="22" width="1.02" height="1.02"/><rect x="1" y="22" width="1.02" height="1.02"/><rect x="3" y="22" width="1.02" height="1.02"/><rect x="4" y="22" width="1.02" height="1.02"/><rect x="6" y="22" width="1.02" height="1.02"/><rect x="9" y="22" width="1.02" height="1.02"/><rect x="11" y="22" width="1.02" height="1.02"/><rect x="12" y="22" width="1.02" height="1.02"/><rect x="15" y="22" width="1.02" height="1.02"/><rect x="18" y="22" width="1.02" height="1.02"/><rect x="20" y="22" width="1.02" height="1.02"/><rect x="24" y="22" width="1.02" height="1.02"/><rect x="25" y="22" width="1.02" height="1.02"/><rect x="26" y="22" width="1.02" height="1.02"/><rect x="27" y="22" width="1.02" height="1.02"/><rect x="29" y="22" width="1.02" height="1.02"/><rect x="30" y="22" width="1.02" height="1.02"/><rect x="32" y="22" width="1.02" height="1.02"/><rect x="1" y="23" width="1.02" height="1.02"/><rect x="2" y="23" width="1.02" height="1.02"/><rect x="4" y="23" width="1.02" height="1.02"/><rect x="7" y="23" width="1.02" height="1.02"/><rect x="10" y="23" width="1.02" height="1.02"/><rect x="12" y="23" width="1.02" height="1.02"/><rect x="13" y="23" width="1.02" height="1.02"/><rect x="14" y="23" width="1.02" height="1.02"/><rect x="16" y="23" width="1.02" height="1.02"/><rect x="18" y="23" width="1.02" height="1.02"/><rect x="21" y="23" width="1.02" height="1.02"/><rect x="22" y="23" width="1.02" height="1.02"/><rect x="23" y="23" width="1.02" height="1.02"/><rect x="27" y="23" width="1.02" height="1.02"/><rect x="28" y="23" width="1.02" height="1.02"/><rect x="29" y="23" width="1.02" height="1.02"/><rect x="32" y="23" width="1.02" height="1.02"/><rect x="0" y="24" width="1.02" height="1.02"/><rect x="2" y="24" width="1.02" height="1.02"/><rect x="5" y="24" width="1.02" height="1.02"/><rect x="6" y="24" width="1.02" height="1.02"/><rect x="7" y="24" width="1.02" height="1.02"/><rect x="9" y="24" width="1.02" height="1.02"/><rect x="10" y="24" width="1.02" height="1.02"/><rect x="11" y="24" width="1.02" height="1.02"/><rect x="14" y="24" width="1.02" height="1.02"/><rect x="15" y="24" width="1.02" height="1.02"/><rect x="16" y="24" width="1.02" height="1.02"/><rect x="17" y="24" width="1.02" height="1.02"/><rect x="19" y="24" width="1.02" height="1.02"/><rect x="20" y="24" width="1.02" height="1.02"/><rect x="21" y="24" width="1.02" height="1.02"/><rect x="24" y="24" width="1.02" height="1.02"/><rect x="25" y="24" width="1.02" height="1.02"/><rect x="26" y="24" width="1.02" height="1.02"/><rect x="27" y="24" width="1.02" height="1.02"/><rect x="28" y="24" width="1.02" height="1.02"/><rect x="29" y="24" width="1.02" height="1.02"/><rect x="32" y="24" width="1.02" height="1.02"/><rect x="8" y="25" width="1.02" height="1.02"/><rect x="10" y="25" width="1.02" height="1.02"/><rect x="11" y="25" width="1.02" height="1.02"/><rect x="14" y="25" width="1.02" height="1.02"/><rect x="16" y="25" width="1.02" height="1.02"/><rect x="19" y="25" width="1.02" height="1.02"/><rect x="20" y="25" width="1.02" height="1.02"/><rect x="21" y="25" width="1.02" height="1.02"/><rect x="22" y="25" width="1.02" height="1.02"/><rect x="23" y="25" width="1.02" height="1.02"/><rect x="24" y="25" width="1.02" height="1.02"/><rect x="28" y="25" width="1.02" height="1.02"/><rect x="29" y="25" width="1.02" height="1.02"/><rect x="31" y="25" width="1.02" height="1.02"/><rect x="0" y="26" width="1.02" height="1.02"/><rect x="1" y="26" width="1.02" height="1.02"/><rect x="2" y="26" width="1.02" height="1.02"/><rect x="3" y="26" width="1.02" height="1.02"/><rect x="4" y="26" width="1.02" height="1.02"/><rect x="5" y="26" width="1.02" height="1.02"/><rect x="6" y="26" width="1.02" height="1.02"/><rect x="10" y="26" width="1.02" height="1.02"/><rect x="13" y="26" width="1.02" height="1.02"/><rect x="16" y="26" width="1.02" height="1.02"/><rect x="20" y="26" width="1.02" height="1.02"/><rect x="21" y="26" width="1.02" height="1.02"/><rect x="24" y="26" width="1.02" height="1.02"/><rect x="26" y="26" width="1.02" height="1.02"/><rect x="28" y="26" width="1.02" height="1.02"/><rect x="29" y="26" width="1.02" height="1.02"/><rect x="30" y="26" width="1.02" height="1.02"/><rect x="31" y="26" width="1.02" height="1.02"/><rect x="0" y="27" width="1.02" height="1.02"/><rect x="6" y="27" width="1.02" height="1.02"/><rect x="8" y="27" width="1.02" height="1.02"/><rect x="15" y="27" width="1.02" height="1.02"/><rect x="16" y="27" width="1.02" height="1.02"/><rect x="20" y="27" width="1.02" height="1.02"/><rect x="21" y="27" width="1.02" height="1.02"/><rect x="22" y="27" width="1.02" height="1.02"/><rect x="24" y="27" width="1.02" height="1.02"/><rect x="28" y="27" width="1.02" height="1.02"/><rect x="0" y="28" width="1.02" height="1.02"/><rect x="2" y="28" width="1.02" height="1.02"/><rect x="3" y="28" width="1.02" height="1.02"/><rect x="4" y="28" width="1.02" height="1.02"/><rect x="6" y="28" width="1.02" height="1.02"/><rect x="10" y="28" width="1.02" height="1.02"/><rect x="16" y="28" width="1.02" height="1.02"/><rect x="20" y="28" width="1.02" height="1.02"/><rect x="22" y="28" width="1.02" height="1.02"/><rect x="24" y="28" width="1.02" height="1.02"/><rect x="25" y="28" width="1.02" height="1.02"/><rect x="26" y="28" width="1.02" height="1.02"/><rect x="27" y="28" width="1.02" height="1.02"/><rect x="28" y="28" width="1.02" height="1.02"/><rect x="29" y="28" width="1.02" height="1.02"/><rect x="32" y="28" width="1.02" height="1.02"/><rect x="0" y="29" width="1.02" height="1.02"/><rect x="2" y="29" width="1.02" height="1.02"/><rect x="3" y="29" width="1.02" height="1.02"/><rect x="4" y="29" width="1.02" height="1.02"/><rect x="6" y="29" width="1.02" height="1.02"/><rect x="8" y="29" width="1.02" height="1.02"/><rect x="10" y="29" width="1.02" height="1.02"/><rect x="11" y="29" width="1.02" height="1.02"/><rect x="12" y="29" width="1.02" height="1.02"/><rect x="15" y="29" width="1.02" height="1.02"/><rect x="19" y="29" width="1.02" height="1.02"/><rect x="20" y="29" width="1.02" height="1.02"/><rect x="22" y="29" width="1.02" height="1.02"/><rect x="26" y="29" width="1.02" height="1.02"/><rect x="28" y="29" width="1.02" height="1.02"/><rect x="0" y="30" width="1.02" height="1.02"/><rect x="2" y="30" width="1.02" height="1.02"/><rect x="3" y="30" width="1.02" height="1.02"/><rect x="4" y="30" width="1.02" height="1.02"/><rect x="6" y="30" width="1.02" height="1.02"/><rect x="9" y="30" width="1.02" height="1.02"/><rect x="10" y="30" width="1.02" height="1.02"/><rect x="11" y="30" width="1.02" height="1.02"/><rect x="13" y="30" width="1.02" height="1.02"/><rect x="14" y="30" width="1.02" height="1.02"/><rect x="17" y="30" width="1.02" height="1.02"/><rect x="18" y="30" width="1.02" height="1.02"/><rect x="20" y="30" width="1.02" height="1.02"/><rect x="22" y="30" width="1.02" height="1.02"/><rect x="23" y="30" width="1.02" height="1.02"/><rect x="28" y="30" width="1.02" height="1.02"/><rect x="29" y="30" width="1.02" height="1.02"/><rect x="32" y="30" width="1.02" height="1.02"/><rect x="0" y="31" width="1.02" height="1.02"/><rect x="6" y="31" width="1.02" height="1.02"/><rect x="11" y="31" width="1.02" height="1.02"/><rect x="12" y="31" width="1.02" height="1.02"/><rect x="13" y="31" width="1.02" height="1.02"/><rect x="15" y="31" width="1.02" height="1.02"/><rect x="16" y="31" width="1.02" height="1.02"/><rect x="17" y="31" width="1.02" height="1.02"/><rect x="18" y="31" width="1.02" height="1.02"/><rect x="19" y="31" width="1.02" height="1.02"/><rect x="21" y="31" width="1.02" height="1.02"/><rect x="23" y="31" width="1.02" height="1.02"/><rect x="24" y="31" width="1.02" height="1.02"/><rect x="0" y="32" width="1.02" height="1.02"/><rect x="1" y="32" width="1.02" height="1.02"/><rect x="2" y="32" width="1.02" height="1.02"/><rect x="3" y="32" width="1.02" height="1.02"/><rect x="4" y="32" width="1.02" height="1.02"/><rect x="5" y="32" width="1.02" height="1.02"/><rect x="6" y="32" width="1.02" height="1.02"/><rect x="8" y="32" width="1.02" height="1.02"/><rect x="9" y="32" width="1.02" height="1.02"/><rect x="11" y="32" width="1.02" height="1.02"/><rect x="19" y="32" width="1.02" height="1.02"/><rect x="21" y="32" width="1.02" height="1.02"/><rect x="22" y="32" width="1.02" height="1.02"/><rect x="24" y="32" width="1.02" height="1.02"/><rect x="25" y="32" width="1.02" height="1.02"/><rect x="28" y="32" width="1.02" height="1.02"/><rect x="31" y="32" width="1.02" height="1.02"/></g></svg></div><p class="qr-t">Escanea y pide</p><p class="qr-s">Yape · Plin · Tarjeta</p></div><figcaption>Código QR para pedir</figcaption></figure>
+    </div>
+
+    <h3 class="bh">Merchandising</h3>
+    <div class="grid pk merch">
+      <figure><svg viewBox="0 0 400 270" class="art tote2" aria-hidden="true"><g transform="translate(0 0)">
+  <defs><clipPath id="tbnf"><rect x="34" y="76" width="132" height="166"/></clipPath></defs>
+  <g fill="none" stroke="#302E29" stroke-width="3"><path d="M70 80V30c0-14 22-14 22 0v50"/><path d="M108 80V30c0-14 22-14 22 0v50"/></g>
+  <rect x="34" y="76" width="132" height="166" fill="#EAE0C8" stroke="#302E29" stroke-width="2.5"/>
+  <g clip-path="url(#tbnf)"><image href="logo_mono.svg" x="18" y="120" width="230" height="97" transform="rotate(-9 100 168)"/></g>
+  <text x="44" y="94" font-family="Manrope, Arial, sans-serif" font-weight="800" font-size="7" letter-spacing="1.6" fill="#302E29">N° 01</text>
+  <text x="156" y="94" text-anchor="end" font-family="Manrope, Arial, sans-serif" font-weight="800" font-size="7" letter-spacing="1.6" fill="#302E29">LIMA</text>
+  <line x1="44" y1="100" x2="156" y2="100" stroke="#302E29" stroke-width="1"/>
+  <line x1="44" y1="222" x2="156" y2="222" stroke="#302E29" stroke-width="1"/>
+  <text x="44" y="233" font-family="Manrope, Arial, sans-serif" font-weight="800" font-size="6.5" letter-spacing="1.2" textLength="112" lengthAdjust="spacingAndGlyphs" fill="#302E29">CHICHARRÓN Y PAPAS FRITAS</text>
+  <text x="100" y="262" text-anchor="middle" font-family="Manrope, Arial, sans-serif" font-weight="800" font-size="9" letter-spacing="2" fill="#5A5340">DELANTE</text>
+</g><g transform="translate(200 0)">
+  <defs><clipPath id="tbnb"><rect x="34" y="76" width="132" height="166"/></clipPath></defs>
+  <g fill="none" stroke="#302E29" stroke-width="3"><path d="M70 80V30c0-14 22-14 22 0v50"/><path d="M108 80V30c0-14 22-14 22 0v50"/></g>
+  <rect x="34" y="76" width="132" height="166" fill="#EAE0C8" stroke="#302E29" stroke-width="2.5"/>
+  <g clip-path="url(#tbnb)"><image href="logo_mono.svg" x="-114" y="120" width="230" height="97" transform="rotate(-9 -32 168)"/></g>
+  <text x="44" y="94" font-family="Manrope, Arial, sans-serif" font-weight="800" font-size="7" letter-spacing="1.6" fill="#302E29">LIMA</text>
+  <text x="156" y="94" text-anchor="end" font-family="Manrope, Arial, sans-serif" font-weight="800" font-size="7" letter-spacing="1.6" fill="#302E29">N° 01</text>
+  <line x1="44" y1="100" x2="156" y2="100" stroke="#302E29" stroke-width="1"/>
+  <line x1="44" y1="222" x2="156" y2="222" stroke="#302E29" stroke-width="1"/>
+  <text x="44" y="233" font-family="Manrope, Arial, sans-serif" font-weight="800" font-size="6.5" letter-spacing="1.2" textLength="112" lengthAdjust="spacingAndGlyphs" fill="#302E29">HABLA CHICHARRONI</text>
+  <text x="100" y="262" text-anchor="middle" font-family="Manrope, Arial, sans-serif" font-weight="800" font-size="9" letter-spacing="2" fill="#5A5340">DETRÁS</text>
+</g></svg><figcaption>Bolsa de tela natural · delante y detrás</figcaption></figure>
+      <figure><svg viewBox="0 0 400 270" class="art tote2" aria-hidden="true"><g transform="translate(0 0)">
+  <defs><clipPath id="tbkf"><rect x="34" y="76" width="132" height="166"/></clipPath></defs>
+  <g fill="none" stroke="#302E29" stroke-width="3"><path d="M70 80V30c0-14 22-14 22 0v50"/><path d="M108 80V30c0-14 22-14 22 0v50"/></g>
+  <rect x="34" y="76" width="132" height="166" fill="#1E1C19" stroke="#302E29" stroke-width="2.5"/>
+  <g clip-path="url(#tbkf)"><image href="logo_neg.svg" x="18" y="120" width="230" height="97" transform="rotate(-9 100 168)"/></g>
+  <text x="44" y="94" font-family="Manrope, Arial, sans-serif" font-weight="800" font-size="7" letter-spacing="1.6" fill="#F4E8C9">N° 01</text>
+  <text x="156" y="94" text-anchor="end" font-family="Manrope, Arial, sans-serif" font-weight="800" font-size="7" letter-spacing="1.6" fill="#F4E8C9">LIMA</text>
+  <line x1="44" y1="100" x2="156" y2="100" stroke="#F4E8C9" stroke-width="1"/>
+  <line x1="44" y1="222" x2="156" y2="222" stroke="#F4E8C9" stroke-width="1"/>
+  <text x="44" y="233" font-family="Manrope, Arial, sans-serif" font-weight="800" font-size="6.5" letter-spacing="1.2" textLength="112" lengthAdjust="spacingAndGlyphs" fill="#F4E8C9">CHICHARRÓN Y PAPAS FRITAS</text>
+  <text x="100" y="262" text-anchor="middle" font-family="Manrope, Arial, sans-serif" font-weight="800" font-size="9" letter-spacing="2" fill="#5A5340">DELANTE</text>
+</g><g transform="translate(200 0)">
+  <defs><clipPath id="tbkb"><rect x="34" y="76" width="132" height="166"/></clipPath></defs>
+  <g fill="none" stroke="#302E29" stroke-width="3"><path d="M70 80V30c0-14 22-14 22 0v50"/><path d="M108 80V30c0-14 22-14 22 0v50"/></g>
+  <rect x="34" y="76" width="132" height="166" fill="#1E1C19" stroke="#302E29" stroke-width="2.5"/>
+  <g clip-path="url(#tbkb)"><image href="logo_neg.svg" x="-114" y="120" width="230" height="97" transform="rotate(-9 -32 168)"/></g>
+  <text x="44" y="94" font-family="Manrope, Arial, sans-serif" font-weight="800" font-size="7" letter-spacing="1.6" fill="#F4E8C9">LIMA</text>
+  <text x="156" y="94" text-anchor="end" font-family="Manrope, Arial, sans-serif" font-weight="800" font-size="7" letter-spacing="1.6" fill="#F4E8C9">N° 01</text>
+  <line x1="44" y1="100" x2="156" y2="100" stroke="#F4E8C9" stroke-width="1"/>
+  <line x1="44" y1="222" x2="156" y2="222" stroke="#F4E8C9" stroke-width="1"/>
+  <text x="44" y="233" font-family="Manrope, Arial, sans-serif" font-weight="800" font-size="6.5" letter-spacing="1.2" textLength="112" lengthAdjust="spacingAndGlyphs" fill="#F4E8C9">HABLA CHICHARRONI</text>
+  <text x="100" y="262" text-anchor="middle" font-family="Manrope, Arial, sans-serif" font-weight="800" font-size="9" letter-spacing="2" fill="#5A5340">DETRÁS</text>
+</g></svg><figcaption>Bolsa de tela negra · delante y detrás</figcaption></figure>
+    </div>
+    <div class="grid pk merch3" style="margin-top:20px">
+      <figure><svg viewBox="0 0 200 220" class="art" aria-hidden="true">
+  <path d="M72 18q28 16 56 0l42 20 22 40-30 14-6-14v128H44V78l-6 14-30-14 22-40z" fill="#2B2925" stroke="#1A1916" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M72 18q28 22 56 0" fill="none" stroke="#1A1916" stroke-width="2.5"/>
+  <image href="logo_neg.svg" x="114" y="54" width="40" height="17"/>
+</svg><figcaption>Polo grafito · logo al pecho</figcaption></figure>
+      <figure><svg viewBox="0 0 200 220" class="art" aria-hidden="true">
+  <path d="M72 18q28 16 56 0l42 20 22 40-30 14-6-14v128H44V78l-6 14-30-14 22-40z" fill="#22252B" stroke="#1A1916" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M72 18q28 22 56 0" fill="none" stroke="#1A1916" stroke-width="2.5"/>
+  <image href="isotipo.png" x="118" y="50" width="30" height="30"/>
+</svg><figcaption>Polo azul noche · isotipo</figcaption></figure>
+      <figure><img src="gorra.webp" width="900" height="590" alt="Gorra trucker toda negra con parche redondo de Chicharroni al frente" class="capimg"><figcaption>Gorra trucker negra</figcaption></figure>
+    </div>
+  
+  
+  </div>
+</section>
+
+
+
+
+<section id="plan">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="label">08 · Crecimiento</div><h2>Primero probar. Después reproducir.</h2></div>
+      <p>El segundo local se abre solo cuando el piloto supere el punto de equilibrio seis meses seguidos. No se franquicia hasta demostrar el modelo con locales propios.</p>
+    </div>
+    <label class="crec-in"><span>Pedidos al día</span><span class="cell"><input type="number" inputmode="decimal" step="5" min="0" value="100" data-path="crec" id="crecPed"></span><small>Cambia el número y mira los resultados</small></label>
+    <div class="grid g3 exp">
+      <div class="card"><div class="label" style="margin:0">Piloto</div><div class="big num">1</div><p>Validar ventas, tiempos, porciones y proveedores.</p><div class="row"><span>Inversión acumulada</span><b data-bind="crInv1">S/ 50.000</b></div><div class="row"><span>Resultado mensual</span><b data-bind="crRes1">S/ 10.647</b></div></div>
+      <div class="card"><div class="label" style="margin:0">Cadena inicial</div><div class="big num">5</div><p>Supervisor y compras centralizadas. Estructura central de S/ 8.000 al mes.</p><div class="row"><span>Inversión acumulada</span><b data-bind="crInv5">S/ 250.000</b></div><div class="row"><span>Resultado mensual</span><b data-bind="crRes5">S/ 45.234</b></div></div>
+      <div class="card dk"><div class="label" style="margin:0;color:#B9B1A0">Cadena consolidada</div><div class="big num" style="color:var(--amarillo)">10</div><p>Gerente de operaciones y almacén. Estructura central de S/ 15.000 al mes.</p><div class="row"><span>Inversión acumulada</span><b data-bind="crInv10">S/ 500.000</b></div><div class="row"><span>Resultado mensual</span><b data-bind="crRes10">S/ 91.467</b></div></div>
+    </div>
+    <p class="src" style="margin-top:20px">Cada local igual al piloto, con los pedidos al día que pongas arriba. Resultado mensual = ganancia operativa antes de impuestos.</p>
+
+    <div class="kiosk">
+      <figure class="shot"><img src="quiosco.webp" width="1536" height="1024" alt="Quiosco urbano de Habla Chicharroni: módulo amarillo y grafito con el personaje y el logo, freidora, carta de tres chicharrones y dos trabajadores con uniforme."></figure>
+      <div class="kiosk-txt">
+        <div class="label" style="margin:0">Formato quiosco</div>
+        <h2 style="font-size:clamp(28px,3.4vw,42px)">Para crecer donde camina la gente</h2>
+        <p>Un módulo compacto para lugares de alto tránsito peatonal: cerca de universidades, institutos y calles comerciales.</p>
+        <p>Mismo sistema que el local: porciones listas, freidora y cono. Menos metros, menos alquiler y apertura más rápida.</p>
+      </div>
+    </div>
+    <div class="brow"><button class="btn dark mbtn" type="button" data-open="mAper">Plan de apertura →</button><button class="btn light mbtn" type="button" data-open="mRiesgos">Riesgos →</button></div>
+  </div>
+</section>
+
+
+
+<section class="close">
+  <div class="wrap">
+    <div class="box">
+      <div>
+        <h2>No es un local.<br><em>Es una cadena.</em></h2>
+        <p>Una marca popular peruana de comida rápida, con un personaje inolvidable, publicidad que hace reír y un modelo sencillo, rentable y replicable.</p>
+        <p style="color:var(--crema);font-weight:700;margin-top:30px">Lima, Perú</p>
+      </div>
+      <div>
+        <div class="label" style="color:#B9B1A0">Fuentes</div>
+        <ul class="sources">
+          <li><a href="https://www.peru-retail.com/?p=400750">INEI · restaurantes 2025 — Perú Retail</a></li>
+          <li><a href="https://gestion.pe/economia/pickadeli-se-expande-en-lima-en-2026-con-locales-de-nuevos-formatos-y-tecnologia-de-autoservicio-noticia/">Pickadeli 2026 — Gestión</a></li>
+          <li><a href="https://www.peru-retail.com/?p=239464">Comisiones de apps — Perú Retail</a></li>
+          <li><a href="https://www.infobae.com/peru/2025/07/19/sancionan-a-rappi-por-no-entregar-big-box-de-kfc-a-usuario-y-denegarle-la-devolucion-del-dinero/">Uso de apps de delivery — Infobae</a></li>
+          <li><a href="https://elperuano.pe/noticia/305663-gobierno-oficializa-incremento-de-la-remuneracion-minima-vital-a-s-1300-en-dos-tramos">Sueldo mínimo 2026 — El Peruano</a></li>
+          <li><a href="https://elcomercio.pe/economia/peru/valor-de-1-uit-en-2026-a-cuanto-equivale-en-soles-tdpe-noticia/">UIT y Régimen MYPE — El Comercio</a></li>
+          <li><a href="https://www.peru-retail.com/?p=345124">Precios KFC, BK, Wanta — Perú Retail</a></li>
+          <li><a href="https://elpopular.pe/actualidad/2025/09/04/pan-con-chicharron-cuanto-cuesta-el-desayuno-que-representa-a-peru-en-el-mundial-de-ibai-120980">Pan con chicharrón — El Popular</a></li>
+          <li><a href="https://urbania.pe/buscar/locales-comerciales-en-barranco--lima--lima">Alquileres — Urbania</a></li>
+          <li><a href="https://caretas.pe/?p=797325">Precio del pollo — Caretas</a></li>
+          <li><a href="https://elperuano.pe/noticia/306831-indecopi-advierte-comercios-deben-aceptar-billetes-y-monedas-de-curso-legal-salvo-causa-justificada">Indecopi y pagos en efectivo — El Peruano</a></li>
+          <li><a href="https://file-server-proveedores.tata.com.uy/pdfs/12158-20240517122427-920772.pdf">Ficha técnica pollo apanado congelado</a></li>
+          <li><a href="https://file-server-proveedores.tata.com.uy/pdfs/1603-20240226111511-859955.pdf">Ficha técnica papas McCain</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><span>© 2026 Habla Chicharroni</span><span>Documento para inversionistas · Noviembre 2026</span></div>
+</footer>
+
+
+<script>
+(function(){
+  var steps=[
+    {n:'01',when:'Antes del pedido',t:'Todo se prepara fuera del local',d:'El chicharrón y las papas se preparan, se porcionan y se congelan en otro lado. Al local llegan porciones listas.',c:'—'},
+    {n:'02',when:'En el local',t:'Porciones listas en el congelador',d:'Se guardan a −18 °C y duran meses. No se descongela ni se prepara nada antes.',c:'—'},
+    {n:'03',when:'Entra el pedido',t:'Del congelador directo a la freidora',d:'Papas y chicharrón se fríen al mismo tiempo, en canastillas separadas. Cada botón mide su tiempo exacto, avisa y sube la canastilla sola.',c:'0:30'},
+    {n:'04',when:'Sale de la freidora',t:'Se arma el cono',d:'Papas fritas, chicharrón y el recipiente de salsas. Siempre igual, en segundos.',c:'5:30'},
+    {n:'05',when:'Listo',t:'Y sale',d:'Al cliente en el mostrador o al repartidor. El sistema descuenta la porción del inventario.',c:'≈ 6:00'}
+  ];
+  var btns=[].slice.call(document.querySelectorAll('.ps'));
+  var fill=document.getElementById('procFill');
+  var el={n:ppN,when:ppWhen,t:ppT,d:ppD,c:ppClock};
+  var cur=0,timer=null;
+  function show(i){
+    cur=i;var s=steps[i];
+    btns.forEach(function(b,k){b.classList.toggle('on',k===i);b.classList.toggle('done',k<i);b.setAttribute('aria-selected',k===i?'true':'false');});
+    fill.style.width=(i/(steps.length-1)*100)+'%';
+    ['n','when','t','d','c'].forEach(function(k){el[k].textContent=s[k]});
+    el.n.style.animation='none';el.n.offsetHeight;el.n.style.animation='';
+    var body=document.querySelector('.pp-body');body.style.animation='none';body.offsetHeight;body.style.animation='';
+  }
+  function stop(){clearInterval(timer);timer=null;playIco.textContent='▶';playTxt.textContent='Ver el proceso';}
+  btns.forEach(function(b){b.addEventListener('click',function(){stop();show(+b.dataset.i)})});
+  play.addEventListener('click',function(){
+    if(timer){stop();return}
+    show(0);playIco.textContent='❚❚';playTxt.textContent='Pausar';
+    timer=setInterval(function(){ if(cur>=steps.length-1){stop();return} show(cur+1); },1800);
+  });
+  show(0);
+
+})();
+</script>
+
+<div class="cm" id="cartaModal" role="dialog" aria-modal="true" aria-label="Carta digital" hidden>
+  <div class="cm-bg" data-close></div>
+  <div class="cm-phone">
+    <button class="cm-x" type="button" data-close aria-label="Cerrar la carta">✕</button>
+    <iframe id="cartaFrame" title="Carta digital Habla Chicharroni" src="about:blank"></iframe>
+  </div>
+</div>
+<script>
+(function(){
+  var m=document.getElementById('cartaModal'),f=document.getElementById('cartaFrame'),last=null;
+  function open(e){last=e.currentTarget;if(f.getAttribute('src')!=='carta.html')f.setAttribute('src','carta.html');m.hidden=false;requestAnimationFrame(function(){m.classList.add('on')});document.body.style.overflow='hidden';m.querySelector('.cm-x').focus()}
+  function close(){m.classList.remove('on');document.body.style.overflow='';setTimeout(function(){m.hidden=true},250);if(last)last.focus()}
+  document.querySelectorAll('.open-carta').forEach(function(b){b.addEventListener('click',open)});
+  m.querySelectorAll('[data-close]').forEach(function(b){b.addEventListener('click',close)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden)close()});
+})();
+</script>
+
+<div class="cm" id="presModal" style="z-index:130" role="dialog" aria-modal="true" aria-labelledby="presTitle" hidden>
+  <div class="cm-bg" data-pclose data-close-m></div>
+  <div class="pres-card">
+    <button class="cm-x" type="button" data-pclose data-close-m aria-label="Cerrar el presupuesto">✕</button>
+    <div class="label" style="margin:0">Presupuesto</div>
+    <h2 id="presTitle" style="font-size:clamp(26px,3vw,38px)">Presupuesto de la serie</h2>
+    <p class="pb-lead">12 episodios de 2 minutos, filmados todos de una vez. Las casillas amarillas se pueden cambiar. Marca <b>Diferido</b> en quien ayuda sin cobrar: se tacha y sale del total.</p>
+    <div id="pbTable"></div>
+    <div class="pb-foot" id="pbFoot"></div>
+    <button type="button" class="pb-reset" id="pbReset">Volver a los valores iniciales</button>
+  </div>
+</div>
+<script>
+(function(){
+  var m=document.getElementById('presModal'),last=null;
+  function open(e){last=e.currentTarget;m.hidden=false;requestAnimationFrame(function(){m.classList.add('on')});document.body.style.overflow='hidden';m.querySelector('.cm-x').focus()}
+  function close(){m.classList.remove('on');document.body.style.overflow='';setTimeout(function(){m.hidden=true},250);if(last)last.focus()}
+  document.querySelectorAll('.open-pres').forEach(function(b){b.addEventListener('click',open)});
+  m.querySelectorAll('[data-pclose]').forEach(function(b){b.addEventListener('click',close)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden)close()});
+})();
+</script>
+
+<div class="cm" id="mDatos" role="dialog" aria-modal="true" aria-labelledby="tDatos" hidden>
+  <div class="cm-bg" data-close-m></div>
+  <div class="mw">
+    <button class="cm-x" type="button" data-close-m aria-label="Cerrar">✕</button>
+    <div class="label" style="margin:0">Mercado</div>
+    <h2 id="tDatos">Lo que dicen los datos</h2>
+    <p class="mw-lead">Solo cifras de fuentes identificables. No existe un tamaño de mercado confiable para chicharrón en cono; por eso las ventas del plan son escenarios, no promesas.</p>
+    <div class="grid g3">
+      <div class="card"><span class="tag dato">Dato</span><div class="big num">+2,25 %</div><p>Crecimiento de la actividad de restaurantes en Perú en 2025. En diciembre las comidas rápidas estuvieron entre los rubros que impulsaron el alza.</p><p class="src">INEI vía <a href="https://www.peru-retail.com/?p=400750">Perú Retail</a></p></div>
+      <div class="card"><span class="tag dato">Dato</span><div class="big num">20–30 m²</div><p>Formato de los nuevos locales Grab &amp; Go de Pickadeli en 2026: carta acotada y foco en velocidad. El mismo modelo que proponemos.</p><p class="src"><a href="https://gestion.pe/economia/pickadeli-se-expande-en-lima-en-2026-con-locales-de-nuevos-formatos-y-tecnologia-de-autoservicio-noticia/">Gestión</a></p></div>
+      <div class="card"><span class="tag dato">Dato</span><div class="big num">20–35 %</div><p>Comisión de Rappi y PedidosYa por venta. El delivery suma volumen pero resta margen: hace falta canal propio.</p><p class="src"><a href="https://www.peru-retail.com/?p=239464">Perú Retail</a> · <a href="https://kom.pe/tienda-virtual-restaurante-dark-kitchen-lima/">Kom</a></p></div>
+      <div class="card"><span class="tag dato">Dato</span><div class="big num">38,6 %</div><p>Uso de Rappi entre usuarios de apps de delivery en Perú; PedidosYa, 28,6 %. Las dos plataformas a las que hay que entrar.</p><p class="src"><a href="https://www.infobae.com/peru/2025/07/19/sancionan-a-rappi-por-no-entregar-big-box-de-kfc-a-usuario-y-denegarle-la-devolucion-del-dinero/">Infobae</a></p></div>
+      <div class="card"><span class="tag dato">Dato</span><div class="big num">S/ 1.230</div><p>Sueldo mínimo desde el 1 de octubre de 2026. Sube a S/ 1.300 con un segundo tramo en 2027.</p><p class="src"><a href="https://elperuano.pe/noticia/305663-gobierno-oficializa-incremento-de-la-remuneracion-minima-vital-a-s-1300-en-dos-tramos">El Peruano</a></p></div>
+      <div class="card"><span class="tag dato">Dato</span><div class="big num">10 %</div><p>Impuesto a la renta del Régimen MYPE Tributario hasta 15 UIT (S/ 82.500); sobre el excedente, 29,5 %.</p><p class="src"><a href="https://elcomercio.pe/economia/peru/valor-de-1-uit-en-2026-a-cuanto-equivale-en-soles-tdpe-noticia/">El Comercio</a></p></div>
+    </div>
+    
+<div class="msec">
+    <div class="head">
+      <div><div class="label">Competencia</div><h2>Más barato que una cadena. Más marca que la calle.</h2></div>
+      <p>Competimos por el antojo rápido de S/ 15 a S/ 25. Las cadenas tienen marca pero precio alto; la venta callejera tiene precio pero no marca ni confianza.</p>
+    </div>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>Competidor</th><th>Tipo</th><th>Producto de referencia</th><th class="r">Precio</th></tr></thead>
+        <tbody>
+          <tr><td><b>KFC</b></td><td>Directa</td><td>3 nuggets, 3 hot wings, papa y gaseosa</td><td class="r">S/ 25,60</td></tr>
+          <tr><td><b>Wanta</b></td><td>Indirecta</td><td>Arma tu Wanta con gaseosa</td><td class="r">S/ 19,80</td></tr>
+          <tr><td><b>Burger King</b></td><td>Indirecta</td><td>Chicken Sandwich con papa junior</td><td class="r">S/ 16,40</td></tr>
+          <tr><td><b>La Lucha</b></td><td>Indirecta</td><td>Pan con chicharrón</td><td class="r">S/ 15–20</td></tr>
+          <tr><td><b>Carretillas y salchipapas</b></td><td>Indirecta</td><td>Salchipapa, anticucho, papas</td><td class="r">Por relevar</td></tr>
+          <tr class="us"><td>Habla Chicharroni</td><td>Propuesta</td><td>Combo cono de pollo + gaseosa</td><td class="r">S/ 18,90</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="src" style="margin-top:16px">Precios regulares publicados en <a href="https://www.peru-retail.com/?p=345124">Perú Retail</a> y <a href="https://elpopular.pe/actualidad/2025/09/04/pan-con-chicharron-cuanto-cuesta-el-desayuno-que-representa-a-peru-en-el-mundial-de-ibai-120980">El Popular</a> (2025). Antes de abrir se relevan los precios actuales en un radio de 1 km.</p>
+  </div>
+<div class="msec">
+    <div class="head">
+      <div><div class="label">Ubicación</div><h2>A la calle, donde la gente camina</h2></div>
+      <p>Buscamos 20 a 40 m² en primer piso en Miraflores o Barranco, cerca de paraderos, universidades, oficinas o zonas de noche. Lo decisivo es el flujo peatonal, no el metraje.</p>
+    </div>
+    <div class="grid" style="grid-template-columns:1.4fr 1fr">
+      <div class="tbl">
+        <table>
+          <thead><tr><th>Local publicado · nov. 2026</th><th class="r">m²</th><th class="r">Alquiler / mes</th></tr></thead>
+          <tbody>
+            <tr><td>Barranco · Luna Pizarro cdra. 7</td><td class="r">67</td><td class="r">S/ 1.900</td></tr>
+            <tr><td>Miraflores · galería, calle Esperanza</td><td class="r">14</td><td class="r">S/ 1.348</td></tr>
+            <tr><td>Miraflores · Larco 500, 2.º piso</td><td class="r">68</td><td class="r">S/ 4.000</td></tr>
+            <tr><td>Miraflores · Paseo de la República 6100</td><td class="r">54</td><td class="r">S/ 6.670</td></tr>
+            <tr><td>Barranco · Av. República de Panamá</td><td class="r">136</td><td class="r">S/ 9.250</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+                <div class="big num">S/ 4.500<span style="font-size:20px;letter-spacing:0"> / mes</span></div>
+        <p>Local a la calle de 20–40 m², con 2 meses de garantía y 1 de adelanto.</p>
+        <h3 style="margin-top:8px">Antes de firmar</h3>
+        <p>Conteo de peatones en hora punta · zonificación compatible · conexión para dos freidoras y salida de humos · radio de delivery de 3 km.</p>
+        <p class="src">Avisos en <a href="https://urbania.pe/buscar/locales-comerciales-en-barranco--lima--lima">Urbania</a> y <a href="https://www.adondevivir.com/locales-comerciales-en-alquiler-en-barranco.html">Adondevivir</a>.</p>
+      </div>
+    </div>
+  </div>
+  </div>
+</div>
+
+<div class="cm" id="mInv" role="dialog" aria-modal="true" aria-labelledby="tInv" hidden>
+  <div class="cm-bg" data-close-m></div>
+  <div class="mw">
+    <button class="cm-x" type="button" data-close-m aria-label="Cerrar">✕</button>
+    <div class="label" style="margin:0">Inversión</div>
+    <h2 id="tInv">Inversión del piloto: <span data-bind="invTotal">S/ 50.000</span></h2>
+    <p class="mw-lead">Cambia cualquier monto y el total, la barra y el plan financiero se actualizan solos.</p>
+    <div class="stack" id="invStack" role="img" aria-label="Distribución de la inversión"></div>
+    <div class="etable" id="invTable"></div>
+    <p class="mw-note" id="invNote"></p>
+  </div>
+</div>
+
+<div class="cm" id="mPlan" role="dialog" aria-modal="true" aria-labelledby="tPlan" hidden>
+  <div class="cm-bg" data-close-m></div>
+  <div class="mw wide">
+    <button class="cm-x" type="button" data-close-m aria-label="Cerrar">✕</button>
+    <div class="label" style="margin:0">Plan financiero</div>
+    <h2 id="tPlan">Cuánto deja el negocio</h2>
+    <p class="mw-lead">Todas las casillas amarillas se pueden cambiar. Los resultados se recalculan al instante y están vinculados con la inversión.</p>
+
+    <div class="pgrid">
+      <div class="pbox"><h3>Venta</h3><div class="etable" id="tVenta"></div></div>
+      <div class="pbox"><h3>Costo de un cono</h3><div class="etable" id="tCono"></div></div>
+      <div class="pbox"><h3>Costos fijos al mes</h3><div class="etable" id="tFijos"></div></div>
+    </div>
+
+    <div class="pbox" style="margin-top:16px">
+      <h3>¿A dónde va cada sol del pedido?</h3>
+      <div id="wf"></div>
+    </div>
+
+    <div class="be2">
+      <div class="big num" data-bind="beDay">56</div>
+      <div><h3>pedidos al día para cubrir costos</h3><p>Costos fijos ÷ contribución por pedido ÷ días abiertos. Por encima de esa cifra, cada pedido deja <b data-bind="contrib">S/ 7,98</b>.</p></div>
+    </div>
+
+    <div class="pbox" style="margin-top:16px">
+      <div class="sc-head"><h3>Escenarios</h3>
+        <div class="seg" role="radiogroup" aria-label="Número de locales" id="segL">
+          <button type="button" role="radio" aria-checked="true" data-l="1" class="on">1 local</button>
+          <button type="button" role="radio" aria-checked="false" data-l="5">5 locales</button>
+          <button type="button" role="radio" aria-checked="false" data-l="10">10 locales</button>
+        </div>
+      </div>
+      <div class="etable" id="tEsc"></div>
+      <p class="mw-note">Beneficio neto después del impuesto a la renta del Régimen MYPE Tributario (10 % hasta 15 UIT al año, 29,5 % sobre el excedente). No incluye sueldo de los socios ni depreciación.</p>
+    </div>
+    <div class="mw-foot"><button type="button" class="reset" id="resetAll">Restablecer valores originales</button></div>
+  </div>
+</div>
+
+
+<div class="cm" id="mVentaja" role="dialog" aria-modal="true" aria-labelledby="tmVentaja" hidden>
+  <div class="cm-bg" data-close-m></div>
+  <div class="mw wide">
+    <button class="cm-x" type="button" data-close-m aria-label="Cerrar">✕</button>
+    <div class="label" style="margin:0">Por qué importa</div>
+    <h2 id="tmVentaja">Lo que gana un dueño de restaurantes</h2>
+        <div class="head" style="margin-top:0">
+      <div></div>
+      <p>En un restaurante la comida preparada que no se vende se bota. Aquí no se prepara nada por adelantado.</p>
+    </div>
+    <div class="grid g3">
+      <div class="card"><h3>Merma casi cero</h3><p>Se fríe solo cuando entra el pedido. Lo que no se vende hoy sigue congelado mañana.</p></div>
+      <div class="card"><h3>Compras por volumen</h3><p>Como el insumo dura meses, se compra en grandes cantidades, se negocia mejor precio y se protege el margen frente a las subidas del pollo.</p></div>
+      <div class="card"><h3>Mismo sabor en cada local</h3><p>El producto viene igual de fábrica. Sin recetas que dependan de un cocinero, el cono sabe igual en Miraflores que en cualquier distrito.</p></div>
+      <div class="card"><h3>Sin cocinero</h3><p>Freír y armar se aprende en días. Menos sueldo especializado y menos riesgo cuando alguien renuncia.</p></div>
+      <div class="card"><h3>Venta masiva y rápida</h3><p>Minutos por pedido, freidoras de alta capacidad y un solo formato de envase: el local está hecho para volumen.</p></div>
+      <div class="card"><h3>Una cadena fácil de abastecer</h3><p>Un mismo proveedor congelado puede abastecer a uno o a diez locales con entregas programadas.</p></div>
+    </div>
+
+    <div class="card" style="margin-top:20px">
+      <h3>Lo que hay que cuidar</h3>
+      <p><b>Cadena de frío:</b> el producto se mantiene a −18 °C; una vez descongelado no se vuelve a congelar. <b>Producto frito:</b> se come al momento; para delivery se usa un envase con ventilación para que llegue crocante.</p>
+    </div>
+
+  </div>
+</div>
+<div class="cm" id="mOper" role="dialog" aria-modal="true" aria-labelledby="tmOper" hidden>
+  <div class="cm-bg" data-close-m></div>
+  <div class="mw wide">
+    <button class="cm-x" type="button" data-close-m aria-label="Cerrar">✕</button>
+    <div class="label" style="margin:0">Operación</div>
+    <h2 id="tmOper">Equipo, sistema y reglas del local</h2>
+        <div class="grid g4">
+      <div class="card"><div class="oicw"><svg class="oic" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 22h32v14a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4z"/><path d="M16 22v-8h16v8M32 16h10"/><circle cx="18" cy="31" r="2"/><circle cx="26" cy="33" r="2"/><circle cx="32" cy="29" r="2"/></svg></div><h3>Fritura y armado</h3><p>Porciones listas, tiempos fijos por producto, cono siempre igual.</p></div>
+      <div class="card"><div class="oicw"><svg class="oic" viewBox="0 0 48 48" aria-hidden="true"><rect x="14" y="6" width="20" height="36" rx="4"/><path d="M19 22l4 4 8-9"/><path d="M21 37h6"/></svg></div><h3>Caja y pedidos</h3><p>Cobro digital; despacha mostrador y repartidores.</p></div>
+      <div class="card"><div class="oicw"><svg class="oic" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="10" width="36" height="24" rx="3"/><path d="M18 40h12M24 34v6"/><path d="M12 28l7-7 5 4 10-10"/></svg></div><h3>Sistema en la nube</h3><p>Boleta electrónica, inventario por receta y reporte diario de margen.</p></div>
+      <div class="card"><div class="oicw"><svg class="oic" viewBox="0 0 48 48" aria-hidden="true"><circle cx="11" cy="35" r="6"/><circle cx="38" cy="35" r="6"/><path d="M17 35h14l4-11h-9l-3 6h-9"/><path d="M35 24l-3-10h5"/><rect x="5" y="13" width="14" height="11" rx="2"/><path d="M12 24v6"/></svg></div><h3>Delivery</h3><p>Rappi y PedidosYa en la caja, más WhatsApp y web propia sin comisión.</p></div>
+    </div>
+
+    <div class="head" style="margin-top:80px;margin-bottom:36px">
+      <div><div class="label">100 % digital</div><h2>Sin papel, sin efectivo, sin estar ahí</h2></div>
+      <p>El local funciona solo con pantallas, pagos digitales y cámaras. El dueño no necesita estar presente para saber qué pasa.</p>
+    </div>
+    <div class="grid g3">
+      <div class="card"><div class="oicw"><svg class="oic" viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="8" width="12" height="12"/><rect x="28" y="8" width="12" height="12"/><rect x="8" y="28" width="12" height="12"/><path d="M28 28h4v4h-4zM36 36h4v4h-4zM28 36h4M36 28h4"/></svg></div><h3>Pago digital</h3><p>Yape, Plin, tarjeta y QR como forma de pago. Sin manejo de caja chica ni depósitos diarios.</p></div>
+      <div class="card"><div class="oicw"><svg class="oic" viewBox="0 0 48 48" aria-hidden="true"><path d="M12 6h18l8 8v28H12z"/><path d="M30 6v8h8"/><path d="M6 42L42 6"/></svg></div><h3>Cero papel</h3><p>Pedidos en pantalla, boleta electrónica, inventario y reportes en el sistema. Ni comandas ni cuadernos.</p></div>
+      <div class="card"><div class="oicw"><svg class="oic" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="16" width="26" height="18" rx="3"/><path d="M32 22l10-6v18l-10-6"/><circle cx="14" cy="25" r="3"/></svg></div><h3>Cámaras en vivo</h3><p>Cámaras en mostrador, freidora y caja, visibles desde el teléfono en cualquier momento.</p></div>
+      <div class="card"><div class="oicw"><svg class="oic" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 18l16-8 16 8-16 8z"/><path d="M8 18v14l16 8 16-8V18"/><path d="M24 26v14"/></svg></div><h3>Inventario automático</h3><p>Cada cono vendido descuenta su porción. El sistema avisa cuándo pedir más.</p></div>
+      <div class="card"><div class="oicw"><svg class="oic" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 40h32"/><rect x="11" y="26" width="6" height="14"/><rect x="21" y="18" width="6" height="22"/><rect x="31" y="10" width="6" height="30"/></svg></div><h3>Reportes solos</h3><p>Ventas, margen y pedidos por hora llegan al teléfono cada día, local por local.</p></div>
+      <div class="card"><div class="oicw"><svg class="oic" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 38L34 14l4 4-24 24z"/><path d="M34 14l4-4"/><circle cx="24" cy="24" r="20"/><path d="M10 10l28 28"/></svg></div><h3>Nada se prepara aquí</h3><p>Sin cortar, sin marinar, sin apanar. Solo porciones listas, freidora y cono.</p></div>
+    </div>
+    <p class="src" style="margin-top:16px"><span class="tag sup">A cuidar</span>&nbsp; Indecopi recuerda que las políticas de solo pagos digitales no deberían excluir el efectivo (<a href="https://elperuano.pe/noticia/306831-indecopi-advierte-comercios-deben-aceptar-billetes-y-monedas-de-curso-legal-salvo-causa-justificada">El Peruano</a>). El modelo es digital, pero el local debe poder recibir efectivo si un cliente lo exige.</p>
+
+    <div class="grid g3" style="margin-top:20px">
+      <div class="card"><div class="oicw"><svg class="oic" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 10h14a4 4 0 0 1 4 4v26a3 3 0 0 0-3-3H8z"/><path d="M40 10H26a4 4 0 0 0-4 4v26a3 3 0 0 1 3-3h15z"/></svg></div><h3>Manual de operación</h3><p>Recetas, porciones, apertura, cierre y cadena de frío por escrito y en video. Es lo que permite reproducir el local.</p></div>
+      <div class="card"><div class="oicw"><svg class="oic" viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="14" width="24" height="18" rx="2"/><path d="M28 20h8l6 7v5H28z"/><circle cx="12" cy="36" r="4"/><circle cx="34" cy="36" r="4"/><path d="M10 20h8M10 25h5"/></svg></div><h3>Proveedores</h3><p>Dos homologados por insumo, con ficha técnica, vida útil y entrega refrigerada o congelada.</p></div>
+      <div class="card"><div class="oicw"><svg class="oic" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18"/><path d="M24 12v12l8 6"/></svg></div><h3>Horario</h3><p>Lunes a jueves y domingo de 12:00 a 22:00. Viernes y sábado de 12:00 a 01:00, sujeto a la licencia municipal.</p><svg viewBox="0 0 270 166" class="hchart" role="img" aria-label="Horario: 12:00 a 22:00; viernes y sábado hasta la 01:00"><text x="0" y="19" font-size="11" font-weight="700" fill="#5A5340">Lun</text><rect x="34" y="8" width="165" height="14" rx="7" fill="#302E29"><title>Lun: 12:00 a 22:00</title></rect><text x="0" y="39" font-size="11" font-weight="700" fill="#5A5340">Mar</text><rect x="34" y="28" width="165" height="14" rx="7" fill="#302E29"><title>Mar: 12:00 a 22:00</title></rect><text x="0" y="59" font-size="11" font-weight="700" fill="#5A5340">Mié</text><rect x="34" y="48" width="165" height="14" rx="7" fill="#302E29"><title>Mié: 12:00 a 22:00</title></rect><text x="0" y="79" font-size="11" font-weight="700" fill="#5A5340">Jue</text><rect x="34" y="68" width="165" height="14" rx="7" fill="#302E29"><title>Jue: 12:00 a 22:00</title></rect><text x="0" y="99" font-size="11" font-weight="700" fill="#5A5340">Vie</text><rect x="34" y="88" width="214" height="14" rx="7" fill="#E0301E"><title>Vie: 12:00 a 01:00</title></rect><text x="0" y="119" font-size="11" font-weight="700" fill="#5A5340">Sáb</text><rect x="34" y="108" width="214" height="14" rx="7" fill="#E0301E"><title>Sáb: 12:00 a 01:00</title></rect><text x="0" y="139" font-size="11" font-weight="700" fill="#5A5340">Dom</text><rect x="34" y="128" width="165" height="14" rx="7" fill="#302E29"><title>Dom: 12:00 a 22:00</title></rect><text x="34" y="160" font-size="10" fill="#5A5340" text-anchor="middle">12h</text><text x="100" y="160" font-size="10" fill="#5A5340" text-anchor="middle">16h</text><text x="166" y="160" font-size="10" fill="#5A5340" text-anchor="middle">20h</text><text x="199" y="160" font-size="10" fill="#5A5340" text-anchor="middle">22h</text><text x="248" y="160" font-size="10" fill="#5A5340" text-anchor="middle">01h</text></svg></div>
+    </div>
+
+  </div>
+</div>
+<div class="cm" id="mSerie" role="dialog" aria-modal="true" aria-labelledby="tmSerie" hidden>
+  <div class="cm-bg" data-close-m></div>
+  <div class="mw wide">
+    <button class="cm-x" type="button" data-close-m aria-label="Cerrar">✕</button>
+    <div class="label" style="margin:0">Marketing</div>
+    <h2 id="tmSerie">La serie de Chicharroni</h2>
+    <div class="mkt" style="margin-top:0">
+        
+        <p><b>La serie:</b> será la historia de Chicharroni.</p>
+        <p class="serie-tema">El apodo que era burla se convierte en orgullo.</p>
+        <div class="serie">
+          <div><h4>La idea</h4><p>La serie cuenta cómo un hombre común, sin trabajo y del que todos se ríen en la calle, fracasa en todo lo que intenta hasta que termina creando Habla Chicharroni. Es la historia de origen de la marca: la gente lo sigue episodio a episodio hasta que abre su local, justo cuando abre el local real.</p></div>
+          <div><h4>El personaje</h4><p>Lucho, unos 45 años, gordito, bigotón y buena gente. Está sin trabajo y es la burla de todos: donde pasa le gritan "¡Habla, Chicharroni!" y se ríen. Se propone hacer su negocio, pero nada le sale bien, hasta que al final hace lo de Chicharroni.</p></div>
+        </div>
+        <h4>Lucho · el peruano de a pie</h4>
+        <div class="lucho-wrap">
+          <img src="lucho.webp" width="489" height="1300" alt="Lucho, el personaje de la serie: hombre peruano gordito, bigote negro, pelo rizado, polo gris, short caqui y zapatillas blancas, riendo con el pulgar arriba." class="lucho-img">
+          <div class="lucho">
+          <div><b>Quién es</b><p>Luis "Lucho", unos 45 años, de un barrio popular de Lima. Casado con Charo, dos hijos y la suegra viviendo en la misma casa.</p></div>
+          <div><b>Cómo se ve</b><p>Gordito, bigote negro, pelo rizado, cara redonda y una sonrisa enorme. Gorra, polo, short y zapatillas de dos franjas.</p></div>
+          <div><b>Cómo es</b><p>Buena gente, chistoso, terco y optimista. Siempre tiene un plan nuevo y nunca se rinde, aunque todo le salga mal.</p></div>
+          <div><b>Cómo habla</b><p>Como en la calle: "causa", "chamba", "al toque", "ya fue". Responde a la burla con humor.</p></div>
+          <div><b>Su defecto</b><p>Improvisa todo, confía en cualquiera y tiene una mala suerte de película.</p></div>
+          <div><b>Lo que quiere</b><p>Demostrarle a todos, empezando por su suegra, que no es un fracasado.</p></div>
+          <div><b>Lo que necesita</b><p>Aceptar quién es: el apodo del que todos se ríen es justamente su fuerza.</p></div>
+          <div><b>Por qué nos identificamos</b><p>Es el peruano de a pie: el que se cae, se levanta, se ríe de sí mismo y sigue chambeando por su familia.</p></div>
+        </div>
+        </div>
+        <h4>La familia</h4>
+        <div class="fam">
+          <div><img src="charo.webp" width="563" height="1300" alt="Charo, la esposa de Lucho: mujer peruana con moño, polo guinda, jean y zapatillas blancas, con las manos en la cintura." class="fam-img" style="height:293px;margin-top:7px"><b>Charo</b><span>La esposa</span><p>Práctica, pone los pies en la tierra y es la que más cree en él sin decirlo.</p></div>
+          <div><img src="kiara.webp" width="556" height="1300" alt="Kiara, la hija universitaria: joven con lentes y polera, tomándose un selfi con el celular." class="fam-img" style="height:272px;margin-top:28px"><b>Kiara</b><span>La hija universitaria</span><p>La digital: le hace el TikTok y el QR.</p></div>
+          <div><img src="junior.webp" width="562" height="1300" alt="Junior, el hijo chico: niño gordito de pelo rizado con camiseta de fútbol peruana y curitas en las rodillas." class="fam-img" style="height:241px;margin-top:59px"><b>Junior</b><span>El hijo chico</span><p>Travieso, el que mete a Lucho en problemas.</p></div>
+          <div><img src="eulalia.webp" width="485" height="1300" alt="Doña Eulalia, la suegra: señora de pelo canoso, chompa tejida guinda, abrazando su cartera con el ceño fruncido." class="fam-img" style="height:278px;margin-top:22px"><b>Doña Eulalia</b><span>La suegra</span><p>Nunca lo ha aceptado y es su crítica número uno.</p></div>
+        </div>
+        <h4>El maestro</h4>
+        <div class="tito">
+          <img src="tito.webp" width="700" height="732" alt="Don Tito, el maestro: señor mayor de bigote blanco y gorra, apoyado en su carretilla de chicharrón." class="tito-img">
+          <div class="tito-txt"><b>Don Tito</b><span>El maestro</span><p>Viejo carretillero del barrio. Lleva toda una vida vendiendo chicharrón en la misma esquina. Es el único que no se ríe de Lucho: le enseña el oficio y le dice que su apodo vale oro.</p></div>
+        </div>
+        <h4>El camino del héroe · temporada 1 · 12 episodios de 2 min</h4>
+        <figure class="curva"><svg viewBox="0 0 930 330" role="img" aria-label="Curva dramática de la serie: Lucho cae con cada fracaso, se levanta con el mentor y la chispa, duda, y sube hasta el regreso con su local." font-family="Manrope, Arial, sans-serif"><rect x="44" y="14" width="144" height="286" fill="rgba(48,46,41,.05)"/><text x="116.0" y="36" text-anchor="middle" font-size="12" font-weight="800" letter-spacing="1.5" fill="#6B6559">ACTO 1</text><rect x="188" y="14" width="504" height="286" fill="rgba(224,38,28,.06)"/><text x="440.0" y="36" text-anchor="middle" font-size="12" font-weight="800" letter-spacing="1.5" fill="#6B6559">ACTO 2 · LOS FRACASOS</text><rect x="692" y="14" width="216" height="286" fill="rgba(249,206,53,.35)"/><text x="800.0" y="36" text-anchor="middle" font-size="12" font-weight="800" letter-spacing="1.5" fill="#6B6559">ACTO 3 · EL TRIUNFO</text><line x1="44" x2="908" y1="300" y2="300" stroke="#8E887B"/><path d="M80,220.0 C92.0,223.3 128.0,238.3 152,240.0 C176.0,241.7 200.0,227.7 224,230 C248.0,232.3 272.0,252.0 296,254.0 C320.0,256.0 344.0,252.7 368,242.0 C392.0,231.3 416.0,185.3 440,190 C464.0,194.7 488.0,274.0 512,270 C536.0,266.0 560.0,173.3 584,166.0 C608.0,158.7 632.0,232.0 656,226.0 C680.0,220.0 704.0,149.3 728,130 C752.0,110.7 776.0,116.7 800,110 C824.0,103.3 860.0,93.3 872,90 L872,300 L80,300 Z" fill="rgba(249,206,53,.35)"/><path d="M80,220.0 C92.0,223.3 128.0,238.3 152,240.0 C176.0,241.7 200.0,227.7 224,230 C248.0,232.3 272.0,252.0 296,254.0 C320.0,256.0 344.0,252.7 368,242.0 C392.0,231.3 416.0,185.3 440,190 C464.0,194.7 488.0,274.0 512,270 C536.0,266.0 560.0,173.3 584,166.0 C608.0,158.7 632.0,232.0 656,226.0 C680.0,220.0 704.0,149.3 728,130 C752.0,110.7 776.0,116.7 800,110 C824.0,103.3 860.0,93.3 872,90" fill="none" stroke="#302E29" stroke-width="3.5" stroke-linecap="round"/><circle cx="80" cy="220.0" r="5" fill="#302E29" stroke="#FFF8E0" stroke-width="2"/><text x="80" y="204.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#302E29">Su mundo</text><text x="80" y="320" text-anchor="middle" font-size="11" font-weight="800" fill="#8E887B">01</text><circle cx="152" cy="240.0" r="5" fill="#302E29" stroke="#FFF8E0" stroke-width="2"/><text x="152" y="266.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#302E29">El llamado</text><text x="152" y="320" text-anchor="middle" font-size="11" font-weight="800" fill="#8E887B">02</text><circle cx="224" cy="230" r="5" fill="#302E29" stroke="#FFF8E0" stroke-width="2"/><text x="224" y="214" text-anchor="middle" font-size="12.5" font-weight="700" fill="#302E29">Helados</text><text x="224" y="320" text-anchor="middle" font-size="11" font-weight="800" fill="#8E887B">03</text><circle cx="296" cy="254.0" r="5" fill="#302E29" stroke="#FFF8E0" stroke-width="2"/><text x="296" y="280.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#302E29">Taxi</text><text x="296" y="320" text-anchor="middle" font-size="11" font-weight="800" fill="#8E887B">04</text><circle cx="368" cy="242.0" r="5" fill="#302E29" stroke="#FFF8E0" stroke-width="2"/><text x="368" y="268.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#302E29">Emoliente</text><text x="368" y="320" text-anchor="middle" font-size="11" font-weight="800" fill="#8E887B">05</text><circle cx="440" cy="190" r="7" fill="#E0261C" stroke="#FFF8E0" stroke-width="2"/><text x="440" y="174" text-anchor="middle" font-size="12.5" font-weight="700" fill="#302E29">El mentor</text><text x="440" y="320" text-anchor="middle" font-size="11" font-weight="800" fill="#8E887B">06</text><circle cx="512" cy="270" r="5" fill="#302E29" stroke="#FFF8E0" stroke-width="2"/><text x="512" y="296" text-anchor="middle" font-size="12.5" font-weight="700" fill="#E0261C">Delivery</text><text x="512" y="320" text-anchor="middle" font-size="11" font-weight="800" fill="#8E887B">07</text><circle cx="584" cy="166.0" r="7" fill="#E0261C" stroke="#FFF8E0" stroke-width="2"/><text x="584" y="150.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#302E29">La chispa</text><text x="584" y="320" text-anchor="middle" font-size="11" font-weight="800" fill="#8E887B">08</text><circle cx="656" cy="226.0" r="5" fill="#302E29" stroke="#FFF8E0" stroke-width="2"/><text x="656" y="252.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#302E29">La duda</text><text x="656" y="320" text-anchor="middle" font-size="11" font-weight="800" fill="#8E887B">09</text><circle cx="728" cy="130" r="7" fill="#E0261C" stroke="#FFF8E0" stroke-width="2"/><text x="714" y="135" text-anchor="end" font-size="12.5" font-weight="700" fill="#302E29">El salto</text><text x="728" y="320" text-anchor="middle" font-size="11" font-weight="800" fill="#8E887B">10</text><circle cx="800" cy="110" r="5" fill="#302E29" stroke="#FFF8E0" stroke-width="2"/><text x="800" y="136" text-anchor="middle" font-size="12.5" font-weight="700" fill="#302E29">El barrio</text><text x="800" y="320" text-anchor="middle" font-size="11" font-weight="800" fill="#8E887B">11</text><circle cx="872" cy="90" r="7" fill="#E0261C" stroke="#FFF8E0" stroke-width="2"/><text x="872" y="74" text-anchor="middle" font-size="12.5" font-weight="700" fill="#302E29">El regreso</text><text x="872" y="320" text-anchor="middle" font-size="11" font-weight="800" fill="#8E887B">12</text></svg><figcaption>La curva dramática: cómo le va a Lucho en cada episodio. Los puntos rojos son los giros.</figcaption></figure>
+        <ol class="eps"><li><span class="en">01</span><b>Su mundo</b><p>Lucho está sin trabajo y es la burla de todos. Donde pasa le gritan "¡Habla, Chicharroni!" y se ríen.</p></li><li><span class="en">02</span><b>El llamado</b><p>Kiara tiene que pagar la universidad y la suegra lo humilla. Lucho se propone hacer su propio negocio.</p></li><li><span class="en">03</span><b>Primer intento</b><p>Vende helados en pleno invierno limeño. No vende ni uno.</p></li><li><span class="en">04</span><b>Segundo intento</b><p>Hace taxi colectivo con el carro del cuñado y lo choca el primer día.</p></li><li><span class="en">05</span><b>Tercer intento</b><p>Pone un puesto de emoliente y la competencia de la esquina se lo come vivo.</p></li><li><span class="en">06</span><b>El mentor</b><p>Don Tito, un viejo carretillero del barrio, le dice que su apodo vale oro.</p></li><li><span class="en">07</span><b>Cuarto intento</b><p>Delivery en bicicleta: se pierde, llega tarde y le cancelan todos los pedidos.</p></li><li><span class="en">08</span><b>La chispa</b><p>En la pollada familiar todo sale mal, menos el chicharrón con papas fritas que sirvió en conos de papel.</p></li><li><span class="en">09</span><b>La duda</b><p>Todos se ríen: "¿Chicharroni vendiendo chicharrón?". Él casi se rinde.</p></li><li><span class="en">10</span><b>El salto</b><p>Sale con su primer cono a la puerta de una universidad. Kiara lo graba y se vuelve viral.</p></li><li><span class="en">11</span><b>El barrio responde</b><p>Los mismos que se reían ahora hacen cola. "¡Habla, Chicharroni!" ya se dice con cariño.</p></li><li><span class="en">12</span><b>El regreso</b><p>Abre su local Habla Chicharroni. La suegra prueba el cono y por fin sonríe.</p></li></ol>
+        <h4>El formato</h4>
+        <ul class="fmt">
+          <li>Episodios de 2 minutos en vertical para TikTok, Instagram, Facebook y YouTube Shorts.</li>
+          <li>Uno por semana. Cada episodio cierra con "¡Habla, Chicharroni!" y un gancho para el siguiente.</li>
+          <li>El cono aparece natural dentro de la historia, nunca como anuncio.</li>
+          <li>Cameos de influencers peruanos en los episodios, que además los comparten en sus cuentas.</li>
+        </ul>
+        <h4>La campaña</h4>
+        <div class="camp">
+          <div><span class="cn">01</span><b>Objetivo</b><p>Que el local abra lleno y supere los 56 pedidos al día desde el primer mes.</p></div>
+          <div><span class="cn">02</span><b>Público</b><p>Jóvenes de 18 a 35 años, universitarios, oficinistas y familias de Lima.</p></div>
+          <div><span class="cn">03</span><b>Mensaje</b><p>El apodo que era burla se convierte en orgullo. "¡Habla, Chicharroni!"</p></div>
+          <div><span class="cn">04</span><b>Contenido</b><p>La serie, clips cortos de cada episodio, detrás de cámaras y memes con el personaje.</p></div>
+          <div><span class="cn">05</span><b>Influencers</b><p>Un cameo por episodio: humoristas, foodies y creadores universitarios. Cada uno lo publica en su cuenta.</p></div>
+          <div><span class="cn">06</span><b>Canales</b><p>TikTok, Instagram, Facebook, YouTube Shorts, WhatsApp, el local, el quiosco, el imán y el QR.</p></div>
+          <div><span class="cn">07</span><b>Calendario</b><p>La serie arranca 12 semanas antes de abrir: el episodio 12, "El regreso", se estrena la semana de la apertura real.</p></div>
+          <div><span class="cn">08</span><b>Lanzamiento</b><p>Chicharroni en persona en la apertura, conos de regalo a quien diga "¡Habla, Chicharroni!" e imanes para llevar.</p></div>
+          <div><span class="cn">09</span><b>Fidelización</b><p>Pedidos por QR y WhatsApp sin comisión, cupones por episodio y el imán en cada refrigeradora.</p></div>
+          <div><span class="cn">10</span><b>Medición</b><p>Vistas, seguidores, cupones usados por episodio, pedidos por canal y costo por pedido.</p></div>
+        </div>
+      </div>
+  </div>
+</div>
+
+
+<div class="cm" id="mMkt" role="dialog" aria-modal="true" aria-labelledby="tmMkt" hidden>
+  <div class="cm-bg" data-close-m></div>
+  <div class="mw wide">
+    <button class="cm-x" type="button" data-close-m aria-label="Cerrar">✕</button>
+    <div class="label" style="margin:0">Marketing</div>
+    <h2 id="tmMkt">Plan de marketing: antes, durante y después de la serie</h2>
+    <p class="mw-lead">La serie enciende la marca; el contenido de todas las semanas la mantiene viva. Todo se planifica desde el rodaje.</p>
+    <h4 class="mk-h">Las cuatro fases</h4>
+    <div class="mk-phases"><div class="mk-ph"><div class="oicw"><svg class="oic" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="14" width="36" height="24" rx="4"/><path d="M17 14l3-5h8l3 5"/><circle cx="24" cy="26" r="7"/></svg></div><span class="mk-when">2 días</span><h3>Fase 0 · Rodaje</h3><p>Se filma la serie completa y, en paralelo, el fotógrafo y el de redes hacen fotos, entrevistas cortas a los actores y detrás de cámara. Sale un banco de contenido para tres meses.</p></div><div class="mk-ph"><div class="oicw"><svg class="oic" viewBox="0 0 48 48" aria-hidden="true"><rect x="12" y="4" width="24" height="40" rx="4"/><path d="M21 18v12l9-6z"/></svg></div><span class="mk-when">12 semanas</span><h3>Fase 1 · La serie</h3><p>Un episodio por semana en TikTok, Instagram, Facebook y YouTube Shorts. Entre episodio y episodio se publica el contenido paralelo para que la historia no se apague.</p></div><div class="mk-ph"><div class="oicw"><svg class="oic" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 18l4-10h28l4 10"/><path d="M8 18v22h32V18"/><path d="M6 18h36"/><path d="M20 40V28h8v12"/></svg></div><span class="mk-when">Semana 12</span><h3>Fase 2 · Apertura</h3><p>El último episodio se estrena con el local real. Chicharroni en persona, conos de regalo y todo el contenido apunta al local.</p></div><div class="mk-ph"><div class="oicw"><svg class="oic" viewBox="0 0 48 48" aria-hidden="true"><path d="M38 20a14 14 0 0 0-26-4"/><path d="M10 8v8h8"/><path d="M10 28a14 14 0 0 0 26 4"/><path d="M38 40v-8h-8"/></svg></div><span class="mk-when">Desde el mes 4</span><h3>Fase 3 · Siempre activo</h3><p>Contenido habitual: el producto, los clientes, Lucho en el local, la freidora, promociones y tendencias. La marca sigue hablando todas las semanas.</p></div></div>
+    <h4 class="mk-h">Cuánto se publica</h4>
+    <p class="mk-p">La referencia de los estudios es publicar de 3 a 5 veces por semana en Instagram y TikTok, y crecer si se puede: más publicaciones dan más alcance sin perder interacción.</p>
+    <figure class="mk-chart"><svg viewBox="0 0 560 190" role="img" aria-label="Publicaciones por semana: serie 6, apertura 7, siempre activo 6, además de historias diarias." font-family="Manrope, Arial, sans-serif"><text x="136" y="36" text-anchor="end" font-size="14" font-weight="700" fill="#302E29">Serie</text><rect x="150" y="18" width="70" height="26" rx="4" fill="#E0261C"/><rect x="222" y="18" width="106" height="26" rx="4" fill="#302E29"/><rect x="330" y="18" width="34" height="26" rx="4" fill="#C9A47A"/><text x="376" y="36" font-size="14" font-weight="800" fill="#302E29">6 por semana</text><text x="136" y="106" text-anchor="end" font-size="14" font-weight="700" fill="#302E29">Apertura</text><rect x="150" y="88" width="70" height="26" rx="4" fill="#E0261C"/><rect x="222" y="88" width="70" height="26" rx="4" fill="#302E29"/><rect x="294" y="88" width="106" height="26" rx="4" fill="#C9A47A"/><text x="412" y="106" font-size="14" font-weight="800" fill="#302E29">7 por semana</text><text x="136" y="176" text-anchor="end" font-size="14" font-weight="700" fill="#302E29">Siempre activo</text><rect x="150" y="158" width="70" height="26" rx="4" fill="#302E29"/><rect x="222" y="158" width="142" height="26" rx="4" fill="#C9A47A"/><text x="376" y="176" font-size="14" font-weight="800" fill="#302E29">6 por semana</text></svg><figcaption class="mk-leg"><span><i style="background:#E0261C"></i>Episodio</span><span><i style="background:#302E29"></i>Detrás de cámara, fotos y entrevistas</span><span><i style="background:#C9A47A"></i>Producto, clientes y promos</span><span><i style="background:#F9CE35;border:1px solid #302E29"></i>+ historias todos los días</span></figcaption></figure>
+    <h4 class="mk-h">Una semana durante la serie</h4>
+    <div class="mk-week"><div class="mk-day"><b>Lun</b><span class="mk-chip" style="background:#302E29">Detrás de cámara</span></div><div class="mk-day"><b>Mar</b><span class="mk-chip" style="background:#302E29">Fotos de los personajes</span></div><div class="mk-day"><b>Mié</b><span class="mk-chip" style="background:#E0261C">Nuevo episodio</span></div><div class="mk-day"><b>Jue</b><span class="mk-chip" style="background:#302E29">Entrevista a un actor</span></div><div class="mk-day"><b>Vie</b><span class="mk-chip" style="background:#C9A47A;color:#302E29">El cono en acción</span></div><div class="mk-day"><b>Sáb</b><span class="mk-chip" style="background:#E0261C">Mejor momento del episodio</span></div><div class="mk-day off"><b>Dom</b><span class="mk-chip">Solo historias</span></div></div>
+    <h4 class="mk-h">Una semana después de la apertura</h4>
+    <div class="mk-week"><div class="mk-day"><b>Lun</b><span class="mk-chip" style="background:#C9A47A;color:#302E29">El producto</span></div><div class="mk-day"><b>Mar</b><span class="mk-chip" style="background:#C9A47A;color:#302E29">Clientes en el local</span></div><div class="mk-day"><b>Mié</b><span class="mk-chip" style="background:#302E29">Lucho en el local</span></div><div class="mk-day"><b>Jue</b><span class="mk-chip" style="background:#302E29">La cocina y la freidora</span></div><div class="mk-day"><b>Vie</b><span class="mk-chip" style="background:#C9A47A;color:#302E29">Promo del fin de semana</span></div><div class="mk-day"><b>Sáb</b><span class="mk-chip" style="background:#C9A47A;color:#302E29">Tendencia del momento</span></div><div class="mk-day off"><b>Dom</b><span class="mk-chip">Solo historias</span></div></div>
+    <h4 class="mk-h">La medición: cuándo dar el siguiente paso</h4>
+    <div class="mk-light">
+      <div class="g"><div class="oicw"><svg class="oic" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 34a16 16 0 0 1 32 0"/><path d="M24 34l8-10"/><circle cx="24" cy="34" r="2.5"/></svg></div><b>Seguimos y crecemos</b><p>El local supera el punto de equilibrio, los cupones de los episodios se usan y los seguidores suben semana a semana. Se piensa en la temporada 2 y el segundo local.</p></div>
+      <div class="y"><b>Ajustamos</b><p>Hay vistas pero pocos pedidos: se cambia el mensaje, las promociones o los horarios de publicación.</p></div>
+      <div class="r"><b>Cambiamos</b><p>Ni vistas ni pedidos: se revisa el contenido antes de invertir más en pauta.</p></div>
+    </div>
+    <p class="mk-p">Se mide cada semana: vistas por episodio, seguidores, cupones usados, pedidos por canal y costo por pedido.</p>
+    <h4 class="mk-h">El equipo de contenido</h4>
+    <p class="mk-p">Dentro del equipo de rodaje van un fotógrafo, para fotos y entrevistas, y una persona de redes, para el detrás de cámara. Ya están en el presupuesto de la serie.</p>
+    <p class="src">Frecuencia: <a href="https://buffer.com/resources/how-often-should-you-post-on-tiktok/">Buffer, estudio de 11,4 millones de publicaciones en TikTok</a> · <a href="https://www.hypebot.com/how-often-should-you-post-on-instagram/">Buffer, 2 millones de publicaciones en Instagram</a> · <a href="https://postplanify.com/blog/how-often-to-post-on-social-media">PostPlanify</a>.</p>
+  </div>
+</div>
+<div class="cm" id="mAper" role="dialog" aria-modal="true" aria-labelledby="tmAper" hidden>
+  <div class="cm-bg" data-close-m></div>
+  <div class="mw wide">
+    <button class="cm-x" type="button" data-close-m aria-label="Cerrar">✕</button>
+    <div class="label" style="margin:0">Plan de apertura</div>
+    <h2 id="tmAper">Doce semanas hasta el primer cono</h2>
+        <div class="head one">
+      
+    </div>
+    <div class="timeline">
+      <div class="tl"><div class="when">Semanas 1–3</div><h3>Preparar</h3><ul><li>Constitución y cuentas</li><li>Cotizar proveedores</li><li>Pruebas de producto</li><li>Buscar local</li></ul></div>
+      <div class="tl"><div class="when">Semanas 4–6</div><h3>Asegurar</h3><ul><li>Firma de contrato</li><li>Licencia e ITSE</li><li>Diseño de conos y fachada</li><li>Compra de equipos</li></ul></div>
+      <div class="tl"><div class="when">Semanas 7–10</div><h3>Montar</h3><ul><li>Obra y montaje</li><li>Caja y apps</li><li>Contratar y capacitar</li><li>Rodar primeros sketches</li></ul></div>
+      <div class="tl"><div class="when">Semanas 11–12</div><h3>Abrir</h3><ul><li>Apertura suave</li><li>Ajustar porciones y tiempos</li><li>Lanzamiento en redes</li><li>Primer reporte de ventas</li></ul></div>
+    </div>
+
+
+  </div>
+</div>
+<div class="cm" id="mRiesgos" role="dialog" aria-modal="true" aria-labelledby="tmRiesgos" hidden>
+  <div class="cm-bg" data-close-m></div>
+  <div class="mw wide">
+    <button class="cm-x" type="button" data-close-m aria-label="Cerrar">✕</button>
+    <div class="label" style="margin:0">Riesgos</div>
+    <h2 id="tmRiesgos">Lo que puede salir mal y qué hacemos</h2>
+    
+    <div class="head">
+      <div></div>
+      <p>Y lo que hacemos antes de que pase. Las cifras estimadas se reemplazan por cotizaciones reales antes de cerrar la inversión.</p>
+    </div>
+    <div class="grid g3">
+      <div class="card"><h3>Menos de 56 pedidos al día</h3><p>Ubicación medida antes de firmar, apertura suave, pauta con cupones y horario ajustado a las horas que venden.</p></div>
+      <div class="card"><h3>Precio del pollo</h3><p>Subió 30,3 % interanual en marzo de 2026 según <a href="https://caretas.pe/?p=797325">Caretas</a>. Contratos con precio fijo trimestral y el cono vegetariano como respaldo.</p></div>
+      <div class="card"><h3>Dependencia de las apps</h3><p>Comisiones de 20 a 35 %. Meta: que el delivery por apps no pase del 30 % de los pedidos.</p></div>
+      <div class="card"><h3>Calidad del proveedor</h3><p>Dos proveedores por insumo, control de temperatura al recibir y registro de vida útil.</p></div>
+      <div class="card"><h3>Licencia y local</h3><p>Verificar zonificación y viabilidad de licencia antes de pagar garantía.</p></div>
+      <div class="card"><h3>Caja de reserva</h3><p>S/ 12.500 de reserva, casi un mes de costos fijos, para cubrir los primeros meses mientras crecen las ventas.</p></div>
+    </div>
+  
+  </div>
+</div>
+<script>
+(function(){
+  var DEF={
+    inv:[['Garantía y adelanto de alquiler',13500],['Capital de trabajo y reserva',12500],['Acondicionamiento del local',8500],['Equipos: freidoras, frío, caja y cámaras',6000],['Marca en local, conos, uniformes',3500],['Campaña de lanzamiento',2500],['Inventario inicial',2000],['Licencia, ITSE y trámites',1500]],
+    venta:{ticket:18,apps:30,comApps:28,comPago:2,igv:18,dias:30,extra:0.60},
+    cono:[['Chicharrón de pollo, 120 g',2.30],['Papa prefrita, 150 g',1.05],['Cono kraft y recipiente de salsa',0.60],['Aceite',0.35],['Salsa, 30 g',0.30],['Limón, servilleta, bolsa',0.20]],
+    fijos:[['Alquiler',4500],['Personal (3 en planilla)',4300],['Pauta digital',1500],['Luz, agua y gas',1200],['Contador',500],['Imprevistos',500],['Limpieza y mantenimiento',450],['Sistema, caja e internet',350]],
+    esc:[['Conservador',60],['Medio',100],['Optimista',150]],
+    central:{5:8000,10:15000},
+    crec:100
+  };
+  var KEY='hc-plan-v1', st;
+  function clone(o){return JSON.parse(JSON.stringify(o))}
+  try{st=JSON.parse(localStorage.getItem(KEY))}catch(e){st=null}
+  if(!st||!st.inv||!st.central)st=clone(DEF);
+  if(st.crec==null)st.crec=100;
+  var Lc=1;
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+  function n0(v){var a=Math.round(Math.abs(v)).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.');return (v<0?'− ':'')+'S/ '+a}
+  function n2(v){var a=Math.abs(v).toFixed(2).split('.');return (v<0?'− ':'')+'S/ '+a[0].replace(/\B(?=(\d{3})+(?!\d))/g,'.')+','+a[1]}
+  function inp(path,val,step,suffix){return '<label class="cell"><input type="number" inputmode="decimal" step="'+step+'" min="0" value="'+val+'" data-path="'+path+'">'+(suffix?'<span>'+suffix+'</span>':'')+'</label>'}
+  function rows(id,arr,path,step,total,totalLabel,fmt){
+    var h='';arr.forEach(function(r,i){h+='<div class="er"><span>'+r[0]+'</span>'+inp(path+'.'+i+'.1',r[1],step,'')+'</div>'});
+    h+='<div class="er tot"><span>'+totalLabel+'</span><b>'+fmt(total)+'</b></div>';document.getElementById(id).innerHTML=h;
+  }
+  function sum(a){return a.reduce(function(s,r){return s+(+r[1]||0)},0)}
+  function tax(a){var u=5500;if(a<=0)return 0;return a<=15*u?a*.10:15*u*.10+(a-15*u)*.295}
+  var COLS=['#302E29','#8E887B','#FDC404','#F7DA6B','#C9A47A','#E0301E','#E7DCC4','#B9B1A0'];
+  function bind(k,v){document.querySelectorAll('[data-bind="'+k+'"]').forEach(function(e){e.textContent=v})}
+  function render(){
+    var v=st.venta;
+    var invT=sum(st.inv), conoT=sum(st.cono), fijoT=sum(st.fijos);
+    var neto=v.ticket/(1+v.igv/100), igvA=v.ticket-neto, ins=conoT+(+v.extra||0);
+    var apps=v.apps/100*v.comApps/100*v.ticket, pago=v.comPago/100*v.ticket;
+    var contrib=neto-ins-apps-pago;
+    var be=contrib>0?fijoT/contrib/v.dias:Infinity;
+    // inversión
+    rows('invTable',st.inv,'inv',100,invT,'Total',n0);
+    document.getElementById('invStack').innerHTML=st.inv.map(function(r,i){return '<span title="'+r[0]+': '+n0(+r[1])+'" style="width:'+(invT?(+r[1]/invT*100):0)+'%;background:'+COLS[i%COLS.length]+'"></span>'}).join('');
+    document.querySelectorAll('#invTable .er:not(.tot)').forEach(function(e,i){e.querySelector('span').insertAdjacentHTML('afterbegin','<i class="dot" style="background:'+COLS[i%COLS.length]+'"></i>')});
+    var res=+st.inv[1][1]||0;
+    document.getElementById('invNote').textContent='La reserva de '+n0(res)+' cubre '+(fijoT?(res/fijoT).toFixed(1).replace('.',','):'0')+' meses de costos fijos ('+n0(fijoT)+' al mes).';
+    // venta
+    var vt=[['Ticket promedio con IGV','venta.ticket',v.ticket,0.5,'S/'],['IGV','venta.igv',v.igv,0.5,'%'],['Pedidos por apps de delivery','venta.apps',v.apps,5,'%'],['Comisión de las apps','venta.comApps',v.comApps,1,'%'],['Comisión de pagos digitales','venta.comPago',v.comPago,0.5,'%'],['Bebida y extras por pedido','venta.extra',v.extra,0.1,'S/'],['Días abiertos al mes','venta.dias',v.dias,1,'días']];
+    document.getElementById('tVenta').innerHTML=vt.map(function(r){return '<div class="er"><span>'+r[0]+'</span>'+inp(r[1],r[2],r[3],r[4])+'</div>'}).join('');
+    rows('tCono',st.cono,'cono',0.05,conoT,'Total por cono · '+(neto?Math.round(conoT/neto*100):0)+' % de la venta',n2);
+    rows('tFijos',st.fijos,'fijos',50,fijoT,'Total',n0);
+    // waterfall
+    var steps=[['Ticket',0,v.ticket,'t',n2(v.ticket)],['IGV',v.ticket-igvA,v.ticket,'n','− '+n2(igvA).replace('S/ ','S/ ')],['Insumos y envase',neto-ins,neto,'n','− '+n2(ins)],['Apps',neto-ins-apps,neto-ins,'n','− '+n2(apps)],['Pagos',contrib,neto-ins-apps,'n','− '+n2(pago)],['Te queda',0,contrib,'r',n2(contrib)]];
+    var mx=Math.max(v.ticket,0.01), H=230, base=260, k=H/mx, x0=50, w=100, g=40, svg='';
+    steps.forEach(function(s,i){var lo=Math.max(Math.min(s[1],s[2]),0),hi=Math.max(s[1],s[2]),x=x0+i*(w+g),y=base-hi*k,h=Math.max((hi-lo)*k,3);
+      var f=s[3]==='t'?'#302E29':(s[3]==='r'?'#F9CE35':'rgba(224,48,30,.65)');
+      svg+='<rect x="'+x+'" y="'+y.toFixed(1)+'" width="'+w+'" height="'+h.toFixed(1)+'" rx="6" fill="'+f+'" stroke="'+(s[3]==='r'?'#302E29':'none')+'"><title>'+s[0]+': '+s[4]+'</title></rect>';
+      svg+='<text x="'+(x+w/2)+'" y="'+(y-10).toFixed(1)+'" text-anchor="middle" font-size="16" font-weight="800" fill="#302E29">'+s[4]+'</text>';
+      svg+='<text x="'+(x+w/2)+'" y="'+(base+22)+'" text-anchor="middle" font-size="13" font-weight="700" fill="#5A5340">'+s[0]+'</text>';
+      if(i<steps.length-1){var ly=base-(s[3]==='n'?s[1]:s[2])*k;svg+='<line x1="'+(x+w)+'" x2="'+(x+w+g)+'" y1="'+ly.toFixed(1)+'" y2="'+ly.toFixed(1)+'" stroke="#8E887B" stroke-dasharray="4 4"/>'}
+    });
+    svg+='<line x1="30" x2="'+(x0+6*(w+g)-g+20)+'" y1="'+base+'" y2="'+base+'" stroke="#8E887B"/>';
+    document.getElementById('wf').innerHTML='<svg viewBox="0 0 900 290" class="wf" role="img" aria-label="Del ticket quedan '+n2(contrib)+' por pedido" font-family="Manrope, Arial, sans-serif">'+svg+'</svg>';
+    // escenarios
+    var central=Lc===1?0:(+st.central[Lc]||0);
+    var h='<div class="esc"><div class="eh"><span></span>'+st.esc.map(function(e){return '<b>'+e[0]+'</b>'}).join('')+'</div>';
+    h+='<div class="erow"><span>Pedidos al día por local</span>'+st.esc.map(function(e,i){return inp('esc.'+i+'.1',e[1],5,'')}).join('')+'</div>';
+    var outs=st.esc.map(function(e){var ped=+e[1]||0,mes=ped*v.dias,ebit=Lc*(mes*contrib-fijoT)-central,anual=ebit*12,net=(anual-tax(anual))/12,inv=invT*Lc;
+      return {ventas:Lc*mes*v.ticket,ebit:ebit,net:net,inv:inv,pay:net>0?Math.ceil(inv/net)+' meses':'No recupera'}});
+    function line(lbl,key,f){return '<div class="erow"><span>'+lbl+'</span>'+outs.map(function(o){var val=o[key];var neg=typeof val==='number'&&val<0;return '<b class="'+(neg?'neg':'')+'">'+(f?f(val):val)+'</b>'}).join('')+'</div>'}
+    h+=line('Ventas al mes','ventas',n0)+line('Ganancia operativa al mes','ebit',n0)+line('Beneficio neto al mes','net',n0)+line('Beneficio neto al año','net',function(x){return n0(x*12)})+line('Inversión','inv',n0)+line('Recupero de la inversión','pay');
+    if(Lc>1)h+='<div class="erow"><span>Estructura central al mes ('+Lc+' locales)</span>'+inp('central.'+Lc,central,500,'')+'<b></b><b></b></div>';
+    h+='</div>';document.getElementById('tEsc').innerHTML=h;
+    // binds
+    [1,5,10].forEach(function(L){var pd=+st.crec||0,cen=L===1?0:(+st.central[L]||0),r=L*(pd*v.dias*contrib-fijoT)-cen;bind('crInv'+L,n0(invT*L));bind('crRes'+L,n0(r));document.querySelectorAll('[data-bind="crRes'+L+'"]').forEach(function(e){e.classList.toggle('neg',r<0)})});
+    var ci=document.getElementById('crecPed');if(ci&&document.activeElement!==ci)ci.value=st.crec;
+    bind('invTotal',n0(invT));bind('beDay',isFinite(be)?String(Math.ceil(be)):'—');bind('contrib',n2(contrib));
+  }
+  function setPath(path,val){var p=path.split('.'),o=st;for(var i=0;i<p.length-1;i++)o=o[p[i]];o[p[p.length-1]]=val}
+  document.addEventListener('change',function(e){var t=e.target;if(!t.dataset||!t.dataset.path)return;var v=parseFloat(String(t.value).replace(',','.'));if(isNaN(v)||v<0)v=0;setPath(t.dataset.path,v);save();render()});
+  document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.path){e.target.blur()}});
+  document.querySelectorAll('#segL button').forEach(function(b){b.addEventListener('click',function(){Lc=+b.dataset.l;document.querySelectorAll('#segL button').forEach(function(o){o.classList.toggle('on',o===b);o.setAttribute('aria-checked',o===b?'true':'false')});render()})});
+  document.getElementById('resetAll').addEventListener('click',function(){st=clone(DEF);save();render()});
+  // ventanas
+  var last=null;
+  function openM(id,btn){var m=document.getElementById(id);last=btn;m.hidden=false;requestAnimationFrame(function(){m.classList.add('on')});document.body.style.overflow='hidden';m.querySelector('.cm-x').focus()}
+  function closeM(m){m.classList.remove('on');document.body.style.overflow='';setTimeout(function(){m.hidden=true},250);if(last)last.focus()}
+  document.querySelectorAll('[data-open]').forEach(function(b){b.addEventListener('click',function(){openM(b.dataset.open,b)})});
+  document.querySelectorAll('[data-close-m]').forEach(function(b){b.addEventListener('click',function(){closeM(b.closest('.cm'))})});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){document.querySelectorAll('.cm.on').forEach(closeM)}});
+  render();
+})();
+</script>
+
+
+<script>
+(function(){
+  var name=document.getElementById('fryName'),st=document.getElementById('fryState'),fill=document.getElementById('fryFill'),bk=document.getElementById('fryBasket'),t=null;
+  document.querySelectorAll('.fry-btns button').forEach(function(b){b.addEventListener('click',function(){
+    clearInterval(t);document.querySelectorAll('.fry-btns button').forEach(function(o){o.classList.toggle('on',o===b)});
+    var tot=(+b.dataset.m)*60;name.textContent=b.dataset.p+' · ≈ '+b.dataset.m+' MIN';bk.classList.add('down');var p=0;fill.style.width='0%';
+    function mmss(x){x=Math.max(0,Math.round(x));return Math.floor(x/60)+':'+String(x%60).padStart(2,'0')}
+    st.textContent=mmss(tot);
+    t=setInterval(function(){p+=2;fill.style.width=p+'%';st.textContent=mmss(tot*(1-p/100));if(p>=100){clearInterval(t);st.textContent='✓ LISTO';bk.classList.remove('down')}},40+(+b.dataset.m)*8);
+  })});
+})();
+</script>
+
+<script>
+(function(){
+  var DEF=[
+    {t:'Escritura',g:[{n:'',r:[['Guion de los 12 episodios',1,1,3000]]}]},
+    {t:'Preproducción',g:[{n:'',r:[['Productor de campo',1,5,200],['Asistente de producción',1,5,120],['Casting',1,3,250],['Búsqueda de locaciones',1,2,200],['Ensayo con actores',1,1,600]]}]},
+    {t:'Producción · rodaje',g:[
+      {n:'Equipo técnico',r:[['Director',1,2,600],['Director de fotografía',1,2,500],['Gaffer',1,2,300],['Luminotécnico',1,2,200],['Sonidista',1,2,350],['Arte',2,2,200],['Asistente de dirección',1,2,250],['Asistente de producción',1,2,120],['Productor de campo',1,2,200],['Fotógrafo (fotos y entrevistas)',1,2,300],['Redes y detrás de cámara',1,2,250]]},
+      {n:'Elenco',r:[['Lucho (protagonista)',1,2,500],['Charo',1,2,300],['Kiara',1,2,300],['Junior',1,2,250],['Doña Eulalia',1,2,300],['Don Tito',1,2,300],['Extras',10,2,80]]},
+      {n:'Equipos de filmación',r:[['Cámara y lentes',1,2,800],['Luces y grip',1,2,600],['Equipo de sonido',1,2,250]]},
+      {n:'Locaciones y arte',r:[['Alquiler de locaciones',1,2,500],['Permisos',1,1,1500],['Escenografía',1,1,3000],['Vestuario',1,1,1500],['Utilería',1,1,800]]},
+      {n:'Logística',r:[['Movilidad de actores',1,2,250],['Movilidad de equipo',1,2,500],['Alimentación',1,2,500]]}
+    ]},
+    {t:'Postproducción',g:[{n:'',r:[['Edición',1,15,200],['Colorización',1,5,300],['Diseño de sonido y mezcla',1,7,250],['Música',1,1,3000],['Gráficas y subtítulos',1,1,800]]}]}
+  ];
+  var KEY='hc-pres-v4',st;
+  function clone(o){return JSON.parse(JSON.stringify(o))}
+  function fresh(){var o={sec:clone(DEF),imp:true,igv:true};o.sec.forEach(function(S){S.g.forEach(function(G){G.r.forEach(function(r){r[4]=false})})});return o}
+  try{st=JSON.parse(localStorage.getItem(KEY))}catch(e){st=null}
+  if(!st||!st.sec)st=fresh();
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+  function n0(v){return 'S/ '+Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.')}
+  function inp(path,v){return '<input type="number" inputmode="decimal" min="0" step="1" value="'+v+'" data-pb="'+path+'">'}
+  function render(){
+    var h='',sub=0,dif=0;
+    st.sec.forEach(function(S,si){
+      var tot=0,body='';
+      S.g.forEach(function(G,gi){
+        if(G.n)body+='<div class="pb-sub">'+G.n+'</div>';
+        G.r.forEach(function(r,ri){
+          var p=si+'.'+gi+'.'+ri,v=(+r[1]||0)*(+r[2]||0)*(+r[3]||0);
+          if(r[4])dif+=v;else tot+=v;
+          body+='<div class="pb-r'+(r[4]?' def':'')+'"><span class="pb-c">'+r[0]+'</span>'+inp(p+'.1',r[1])+inp(p+'.2',r[2])+inp(p+'.3',r[3])+'<b>'+n0(v)+'</b><label class="pb-chk"><input type="checkbox" data-pbd="'+p+'"'+(r[4]?' checked':'')+'>Diferido</label></div>';
+        });
+      });
+      sub+=tot;
+      h+='<div class="pb-sec"><h3>'+S.t+'<span>'+n0(tot)+'</span></h3><div class="pb-hd"><span>Rubro</span><span>Pers.</span><span>Días</span><span>Tarifa</span><span>Subtotal</span><span></span></div>'+body+'</div>';
+    });
+    document.getElementById('pbTable').innerHTML=h;
+    var imp=st.imp?sub*0.10:0,base=sub+imp,igv=st.igv?base*0.18:0,total=base+igv;
+    document.getElementById('pbFoot').innerHTML=
+      '<div class="ln"><span>Subtotal</span><b>'+n0(sub)+'</b></div>'+
+      '<div class="ln'+(st.imp?'':' off')+'"><label class="pb-chk"><input type="checkbox" id="pbImp"'+(st.imp?' checked':'')+'>Imprevistos 10 %</label><b>'+n0(sub*0.10)+'</b></div>'+
+      '<div class="ln'+(st.igv?'':' off')+'"><label class="pb-chk"><input type="checkbox" id="pbIgv"'+(st.igv?' checked':'')+'>IGV 18 %</label><b>'+n0(base*0.18)+'</b></div>'+
+      '<div class="ln tot"><span>Total de la serie</span><b>'+n0(total)+'</b></div>'+
+      '<div class="ln ep"><span>Costo por episodio</span><b>'+n0(total/12)+'</b></div>'+
+      (dif>0?'<div class="ln dif"><span>Valor diferido (no entra en el total)</span><b>'+n0(dif)+'</b></div>':'');
+  }
+  var box=document.getElementById('presModal');
+  box.addEventListener('change',function(e){var t=e.target;
+    if(t.dataset.pb){var p=t.dataset.pb.split('.'),v=parseFloat(String(t.value).replace(',','.'));if(isNaN(v)||v<0)v=0;st.sec[p[0]].g[p[1]].r[p[2]][p[3]]=v}
+    else if(t.dataset.pbd){var q=t.dataset.pbd.split('.');st.sec[q[0]].g[q[1]].r[q[2]][4]=t.checked}
+    else if(t.id==='pbImp')st.imp=t.checked;
+    else if(t.id==='pbIgv')st.igv=t.checked;
+    else return;
+    save();render();
+  });
+  box.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.pb)e.target.blur()});
+  document.getElementById('pbReset').addEventListener('click',function(){st=fresh();save();render()});
+  render();
+})();
+</script>
+</body>
+</html>
